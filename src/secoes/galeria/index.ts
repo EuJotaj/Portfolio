@@ -1,1 +1,0 @@
-export { SecaoGaleria } from './SecaoGaleria';

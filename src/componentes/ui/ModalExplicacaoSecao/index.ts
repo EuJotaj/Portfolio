@@ -1,1 +1,0 @@
-export { ModalExplicacaoSecao } from './ModalExplicacaoSecao';

@@ -1,1 +1,0 @@
-export { TrocaImagem } from './TrocaImagem';

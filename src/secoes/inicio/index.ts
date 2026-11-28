@@ -1,1 +1,0 @@
-export { SecaoInicio } from './SecaoInicio';

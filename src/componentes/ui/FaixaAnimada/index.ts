@@ -1,1 +1,0 @@
-export { FaixaAnimada } from './FaixaAnimada';
