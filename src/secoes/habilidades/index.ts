@@ -1,1 +1,0 @@
-export { SecaoHabilidades } from './SecaoHabilidades';

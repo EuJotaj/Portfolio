@@ -1,1 +1,0 @@
-export { SeletorIdioma } from './SeletorIdioma';

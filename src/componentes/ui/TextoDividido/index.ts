@@ -1,1 +1,0 @@
-export { TextoDividido } from './TextoDividido';

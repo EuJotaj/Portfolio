@@ -1,1 +1,0 @@
-export { FundoAnimado } from './FundoAnimado';

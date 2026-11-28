@@ -1,1 +1,0 @@
-export { IconeCategoria } from './IconeCategoria';

@@ -1,1 +1,0 @@
-export { SecaoVitrine } from './SecaoVitrine';
