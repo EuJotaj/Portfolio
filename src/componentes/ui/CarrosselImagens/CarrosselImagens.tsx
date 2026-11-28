@@ -1,5 +1,5 @@
 import { useState, useCallback, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { cn } from '@/biblioteca/cn';
 import styles from './CarrosselImagens.module.css';
 
@@ -25,6 +25,7 @@ export function CarrosselImagens({
   labels = { prev: 'Anterior', next: 'Próxima', slideOf: 'de' },
 }: CarrosselImagensProps) {
   const [index, setIndex] = useState(0);
+  const reduzir = useReducedMotion();
   const hasMultiple = images.length > 1;
 
   useEffect(() => {
@@ -46,10 +47,10 @@ export function CarrosselImagens({
           src={images[index]}
           alt={`${alt} — ${index + 1}`}
           className={cn(styles.imagem, ajustarImagem && styles.imagemAjustada)}
-          initial={{ opacity: 0, scale: 1.04 }}
+          initial={reduzir ? { opacity: 0 } : { opacity: 0, scale: 1.04 }}
           animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.96 }}
-          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          exit={reduzir ? { opacity: 0 } : { opacity: 0, scale: 0.98 }}
+          transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
         />
       </AnimatePresence>
 

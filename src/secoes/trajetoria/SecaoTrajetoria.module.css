@@ -1,0 +1,165 @@
+.secao {
+  padding: clamp(60px, 6.25vw, 120px) var(--pad) clamp(100px, 8.3vw, 160px);
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.textoIntro {
+  width: min(760px, 55%);
+  font-size: var(--texto-destaque);
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+}
+
+/* Canvas com a proporção do design (1728 × 1700). */
+.canvas {
+  position: relative;
+  aspect-ratio: 1728 / 1700;
+}
+
+
+
+.linha {
+  position: absolute;
+  left: 0.2%;
+  top: 0;
+  width: 99.5%;
+  height: auto;
+  overflow: visible;
+  user-select: none;
+  pointer-events: none;
+}
+
+
+
+
+.cards {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.item {
+  position: absolute;
+  width: clamp(260px, 22.9vw, 440px);
+  pointer-events: auto;
+}
+
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: clamp(20px, 1.46vw, 28px);
+  border: 1px solid var(--cor-linha);
+  border-radius: 14px;
+  background: var(--cor-branco);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.06);
+  transition:
+    transform 400ms var(--ease-out),
+    box-shadow 400ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 48px rgb(0 0 0 / 0.1);
+  }
+}
+
+.cardTopo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.periodo {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--cor-suave);
+}
+
+.status {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid var(--cor-suave);
+}
+
+.statusAtivo {
+  background: var(--cor-verde);
+  border-color: var(--cor-verde);
+}
+
+.ano {
+  font-size: clamp(40px, 2.9vw, 56px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.07em;
+}
+
+.cargo {
+  font-size: clamp(18px, 1.15vw, 22px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+}
+
+.empresa {
+  font-size: 15px;
+  color: var(--cor-suave);
+}
+
+.resumo {
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.tags {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cor-suave);
+}
+
+/* No celular, a linha vira fundo e os cards formam uma coluna. */
+@media (max-width: 900px) {
+  .intro {
+    flex-direction: column;
+  }
+  .textoIntro {
+    width: 100%;
+  }
+  .canvas {
+    aspect-ratio: auto;
+    padding-left: 28px;
+  }
+  .linha {
+    left: 10%;
+    width: 120%;
+    opacity: 0.5;
+  }
+  .cards {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .item {
+    position: relative;
+    left: auto !important;
+    top: auto !important;
+    width: 100%;
+  }
+}

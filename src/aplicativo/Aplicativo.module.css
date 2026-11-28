@@ -1,10 +1,11 @@
 .aplicativo {
   position: relative;
   min-height: 100vh;
-  background: transparent;
+  background: var(--cor-fundo);
 }
 
-.aplicativo main {
-  position: relative;
-  z-index: 1;
+/* Fundo próprio: ao virar um grupo isolado (transform), o mix-blend-mode do
+   vídeo e dos anjos continua se misturando com o cinza, não com transparente. */
+.pagina {
+  background: var(--cor-fundo);
 }

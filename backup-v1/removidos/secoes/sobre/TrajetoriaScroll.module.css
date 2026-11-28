@@ -1,0 +1,227 @@
+.secao {
+  position: relative;
+  padding-block: clamp(5rem, 12vh, 9rem);
+}
+
+.cabecalho {
+  margin-bottom: clamp(3rem, 8vh, 6rem);
+  text-align: center;
+}
+
+.titulo {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.linha {
+  position: relative;
+}
+
+.trilha {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  height: 100%;
+  transform: translateX(-50%);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.trilhaFundo,
+.trilhaAtiva {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.trilhaFundo {
+  stroke: rgba(255, 255, 255, 0.08);
+}
+
+.trilhaAtiva {
+  stroke: var(--color-accent);
+  filter: drop-shadow(0 0 8px var(--color-accent-glow));
+}
+
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+
+.etapa {
+  position: relative;
+  min-height: clamp(18rem, 42vh, 24rem);
+  display: flex;
+  align-items: center;
+}
+
+.no {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--color-bg);
+  border: 2px solid var(--color-accent);
+  box-shadow: 0 0 0 6px rgba(208, 188, 255, 0.08);
+  transition: box-shadow 0.4s ease, background 0.4s ease;
+}
+
+.noAtivo {
+  background: var(--color-accent);
+  box-shadow: 0 0 0 8px rgba(208, 188, 255, 0.18), 0 0 24px var(--color-accent-glow);
+}
+
+.cartao {
+  width: min(42%, 420px);
+  padding: 1.5rem 1.6rem;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.035);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition:
+    box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.5s ease;
+  will-change: transform, opacity;
+}
+
+.esquerda .cartao {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.direita .cartao {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+.cartaoAtivo {
+  background: #ffffff;
+  box-shadow:
+    0 0 0 2px var(--color-accent),
+    0 30px 60px -28px rgba(15, 122, 98, 0.4);
+}
+
+.cartaoRelacionado {
+  box-shadow: 0 0 0 1px rgba(160, 200, 255, 0.4), 0 24px 50px -28px rgba(120, 180, 255, 0.4);
+}
+
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.periodo {
+  font-size: 0.8rem;
+  color: var(--color-text-dim);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.tipo {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+}
+
+.tipoTrabalho {
+  color: var(--color-accent);
+  background: rgba(208, 188, 255, 0.1);
+}
+
+.tipoEstudo {
+  color: #8fd3ff;
+  background: rgba(143, 211, 255, 0.1);
+}
+
+.empresa {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.cargo {
+  font-size: 0.95rem;
+  color: var(--color-secondary);
+}
+
+.descricao {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--color-text-dim);
+  text-wrap: pretty;
+}
+
+.habilidades {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+.chip {
+  font-size: 0.72rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--color-secondary);
+  cursor: default;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chipAtivo {
+  background: var(--color-accent);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 767px) {
+  .trilha {
+    left: 12px;
+    transform: none;
+  }
+
+  .no {
+    left: 12px;
+  }
+
+  .etapa,
+  .esquerda,
+  .direita {
+    justify-content: flex-end;
+  }
+
+  .cartao,
+  .esquerda .cartao,
+  .direita .cartao {
+    width: calc(100% - 40px);
+    margin-left: auto;
+    margin-right: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cartao,
+  .chip,
+  .no {
+    transition: none;
+  }
+}

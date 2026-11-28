@@ -16,6 +16,8 @@ export interface ProjectBase {
   playableUrl?: string;
   maskShape: 'ellipse' | 'hexagon' | 'diamond' | 'blob';
   stackIndex: number;
+  /** Selo "Em produção" (projeto ainda em validação). */
+  emProducao?: boolean;
   photoStack: {
     rotation: number;
     offsetX: number;
@@ -25,6 +27,31 @@ export interface ProjectBase {
 }
 
 export const PROJECTS: ProjectBase[] = [
+  {
+    id: 'zjtechpdv',
+    category: 'freelance',
+    emProducao: true,
+    images: [...IMAGENS_PROJETOS.zjtechpdv],
+    video: '/assets/projetos/zjtechpdv/demonstracao.webm',
+    year: '2026',
+    tags: [
+      'TypeScript',
+      'React',
+      'Node.js',
+      'Express',
+      'SQLite',
+      'Tailwind CSS',
+      'Vite',
+      'GitHub Actions',
+      'Inno Setup',
+      'NFC-e',
+      'PDV',
+    ],
+    githubPrivate: true,
+    maskShape: 'diamond',
+    stackIndex: 7,
+    photoStack: { rotation: 3, offsetX: 10, offsetY: 30, zIndex: 7 },
+  },
   {
     id: 'motionstudio',
     category: 'portfolio',
@@ -127,6 +154,7 @@ export function getLocalizedProject(base: ProjectBase, t: Translations): Gallery
     githubPrivate: base.githubPrivate,
     playableUrl: base.playableUrl,
     maskShape: base.maskShape,
+    emProducao: base.emProducao,
     title: copy.title,
     description: copy.description,
     shortDescription: copy.shortDescription,

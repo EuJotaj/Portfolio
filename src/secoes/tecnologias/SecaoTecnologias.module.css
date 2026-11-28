@@ -1,0 +1,325 @@
+.secao {
+  padding: clamp(40px, 4vw, 80px) var(--pad) clamp(28px, 2vw, 40px);
+  background: var(--cor-escuro);
+  color: var(--cor-branco);
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  overflow: hidden;
+}
+
+.intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.rotulo {
+  color: #bdbdbd;
+}
+
+.textoIntro {
+  width: min(824px, 47.7%);
+  font-size: var(--texto-destaque);
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+}
+
+.sistema {
+  display: grid;
+  grid-template-columns: minmax(220px, 324px) 1fr minmax(220px, 324px);
+  align-items: center;
+  gap: 24px;
+  margin-top: 40px;
+}
+
+/* Módulos à esquerda */
+.modulos {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(40px, 4.4vw, 84px);
+}
+
+.modulo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  padding-top: 18px;
+  border-top: 1px solid var(--cor-linha-escura);
+  text-align: left;
+  transition: border-color 250ms ease;
+}
+
+.moduloTitulo {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.moduloId {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--cor-apagada);
+}
+
+.moduloTexto {
+  display: flex;
+  flex-direction: column;
+  margin-top: 22px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #bdbdbd;
+}
+
+.moduloAtivo {
+  border-color: var(--cor-verde);
+}
+
+.moduloAtivo .moduloTitulo {
+  color: var(--cor-verde);
+}
+
+/* Órbita */
+.orbita {
+  position: relative;
+  width: min(100%, 860px);
+  aspect-ratio: 1;
+  justify-self: center;
+}
+
+.anel {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--diametro);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border: 1px solid var(--cor-borda-escura);
+  border-radius: 50%;
+}
+
+.anelTracejado {
+  border-style: dashed;
+}
+
+.nucleo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 37.5%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: 50%;
+  background: var(--cor-fundo);
+  color: var(--cor-tinta);
+  box-shadow: 0 0 0 20px rgb(242 242 242 / 0.05);
+}
+
+.nucleoScript {
+  font-family: var(--fonte-script);
+  font-size: clamp(48px, 5.7vw, 110px);
+  line-height: 1.1;
+}
+
+.nucleoRotulo {
+  font-size: clamp(9px, 0.62vw, 12px);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--cor-suave);
+}
+
+.giro {
+  position: absolute;
+  inset: 0;
+  animation: girar var(--duracao) linear infinite var(--sentido);
+  pointer-events: none;
+}
+
+.braco {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 0;
+  transform-origin: 0 50%;
+}
+
+.contra {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  animation: girar var(--duracao) linear infinite var(--contra);
+}
+
+.pilulaPosicao {
+  position: absolute;
+  left: 0;
+  top: 0;
+  translate: -50% -50%;
+}
+
+.pilula {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--cor-borda-escura);
+  border-radius: 999px;
+  background: var(--cor-escuro-2);
+  font-size: clamp(12px, 0.83vw, 16px);
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: auto;
+  transition:
+    border-color 250ms ease,
+    background-color 250ms ease,
+    color 250ms ease,
+    opacity 250ms ease,
+    scale 300ms var(--ease-out);
+}
+
+.pilulaAtiva {
+  border-color: var(--cor-verde);
+  background: var(--cor-verde);
+  color: var(--cor-escuro);
+  scale: 1.08;
+}
+
+.pilulaAtiva .ponto {
+  background: var(--cor-escuro);
+}
+
+.pilulaApagada {
+  opacity: 0.35;
+}
+
+.ponto {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--cor-verde);
+  transition: background-color 250ms ease;
+}
+
+.pontoVazio {
+  background: transparent;
+  border: 1px solid var(--cor-apagada);
+}
+
+.orbitaPausada .giro,
+.orbitaPausada .contra {
+  animation-play-state: paused;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Status à direita */
+.status {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 2.6vw, 50px);
+}
+
+.grupoStatus {
+  border-top: 1px solid var(--cor-linha-escura);
+  padding-top: 10px;
+}
+
+.linhaStatus {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 5px 0;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-align: left;
+  transition:
+    color 200ms ease,
+    transform 300ms var(--ease-out);
+}
+
+.linhaInativa {
+  color: var(--cor-apagada);
+}
+
+.linhaAtiva {
+  color: var(--cor-verde);
+  transform: translateX(6px);
+}
+
+.rodape {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 22px;
+  border-top: 1px solid var(--cor-linha-escura);
+  font-size: 14px;
+  color: var(--cor-apagada);
+}
+
+@media (max-width: 1200px) {
+  .sistema {
+    grid-template-columns: 1fr 1fr;
+  }
+  .orbita {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: min(100%, 760px);
+  }
+}
+
+@media (max-width: 900px) {
+  .intro {
+    flex-direction: column;
+  }
+  .textoIntro {
+    width: 100%;
+  }
+  .sistema {
+    grid-template-columns: 1fr;
+  }
+  /* A pílula mais larga (~96px) fica centrada no anel externo: descontar
+     metade dela de cada lado evita que ela seja cortada na borda da tela. */
+  .orbita {
+    width: calc(100% - 56px);
+    margin-inline: auto;
+  }
+  .pilula {
+    height: 30px;
+    padding: 0 10px;
+    gap: 6px;
+    font-size: 10.5px;
+  }
+  .ponto {
+    width: 7px;
+    height: 7px;
+  }
+  /* No celular as pílulas passam por cima dos rótulos pequenos do núcleo. */
+  .nucleoRotulo {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .giro,
+  .contra {
+    animation: none;
+  }
+}

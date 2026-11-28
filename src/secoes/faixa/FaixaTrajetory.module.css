@@ -1,0 +1,35 @@
+.faixa {
+  padding: clamp(20px, 2.1vw, 40px) 0;
+  border-top: 1px solid var(--cor-linha);
+  border-bottom: 1px solid var(--cor-linha);
+  background: var(--cor-fundo);
+}
+
+/* --h é a altura da arte original (198 unidades); tudo é proporcional a ela. */
+.arte {
+  --h: clamp(56px, 6.4vw, 124px);
+  display: flex;
+  align-items: center;
+  height: var(--h);
+  margin-right: clamp(40px, 4vw, 80px);
+  user-select: none;
+}
+
+.parte {
+  height: 100%;
+  width: auto;
+  max-width: none;
+}
+
+/* Mesmas proporções do texto da arte: altura das maiúsculas = 46% da faixa,
+   respiro de ~0,29h depois do traço e ~0,25h antes do próximo. */
+.cargo {
+  margin: 0 calc(var(--h) * 0.22) 0 calc(var(--h) * 0.26);
+  font-size: calc(var(--h) * 0.63);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  color: var(--cor-tinta);
+  transform: translateY(-0.03em);
+}

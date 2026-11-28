@@ -1,256 +1,123 @@
-.envoltorio {
-  display: block;
-  padding: clamp(1.5rem, 2vw, 2.5rem);
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02) 38%, rgba(132, 86, 255, 0.08)),
-    rgba(13, 11, 22, 0.45);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  backdrop-filter: blur(20px) saturate(1.4);
-  -webkit-backdrop-filter: blur(20px) saturate(1.4);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
-    0 20px 40px rgba(8, 6, 16, 0.26);
+.secao {
+  padding-top: clamp(60px, 6.25vw, 120px);
 }
 
 .conteudo {
-  min-width: 0;
-  overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  gap: 40px;
+  padding: 0 var(--pad);
 }
 
-.sobrancelha {
-  font-size: clamp(0.68rem, 1vw, 0.8rem);
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: rgba(208, 188, 255, 0.85);
-  margin-bottom: 0.75rem;
-}
-
-.corpoContato {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(260px, 22rem);
-  column-gap: clamp(2rem, 2vw, 3rem);
-  align-items: start;
-  gap: 1.5rem;
-}
-
-.blocoTexto {
-  max-width: 100%;
-}
-
-.titulo {
+.frase {
   display: flex;
   flex-direction: column;
-  font-family: var(--font-display);
-  font-size: clamp(2.25rem, 4vw, 5rem);
-  line-height: 0.9;
-  letter-spacing: -0.06em;
-  text-transform: uppercase;
-  margin: 0 0 1rem;
-  hyphens: none;
-  word-break: normal;
-  overflow-wrap: normal;
-  max-width: 100%;
-  color: #f3f0ff;
+  margin-top: 40px;
 }
 
-.linhaTitulo {
-  display: block;
+.grande {
+  font-size: clamp(52px, 7.8vw, 150px);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
 }
 
-.destaque {
-  color: #d4b8ff;
-}
-
-.descricao {
-  max-width: 34rem;
-  font-size: clamp(0.9rem, 1.2vw, 1.05rem);
-  color: rgba(232, 228, 240, 0.72);
-  line-height: 1.6;
-  margin: 0;
-}
-
-.blocoAcoes {
+.linhaComScript {
   display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  gap: 1.25rem;
-  align-items: flex-start;
-  padding-bottom: 0.3rem;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: clamp(16px, 2.6vw, 50px);
+}
+
+.script {
+  font-family: var(--fonte-script);
+  font-size: clamp(44px, 6.25vw, 120px);
+  line-height: 1.1;
 }
 
 .acoes {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.infos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 80px;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--cor-tinta);
+}
+
+.infoRotulo {
+  font-size: 15px;
+  color: var(--cor-suave);
+}
+
+.infoValor {
+  font-size: clamp(20px, 1.56vw, 30px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+a.infoValor {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 400ms var(--ease-out);
+  justify-self: start;
   width: fit-content;
 }
 
-.linhaEmail {
-  font-family: var(--font-body);
-  font-size: clamp(0.85rem, 1.2vw, 0.95rem);
-  color: rgba(220, 218, 235, 0.65);
-  margin: 0;
+@media (hover: hover) and (pointer: fine) {
+  a.infoValor:hover {
+    background-size: 100% 1px;
+  }
 }
 
-.rotuloEmail {
-  color: rgba(220, 218, 235, 0.5);
-  font-weight: 500;
+.coord {
+  align-self: flex-end;
+  margin-top: -16px;
+  font-size: 14px;
+  color: var(--cor-suave);
 }
 
-.email {
-  color: rgba(244, 240, 255, 0.9);
-  font-weight: 600;
-  transition: color var(--transition-base);
-  word-break: break-all;
-  text-decoration: underline;
-  text-decoration-color: rgba(255, 255, 255, 0.2);
-  text-underline-offset: 4px;
-}
-
-.email:hover {
-  color: var(--color-accent);
-  text-decoration-color: var(--color-accent);
-}
-
-.blocoSocial {        
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-self: stretch;
-  align-items: flex-start;
-  width: min(100%, 20rem);
-  margin-left: -70px;
-  padding-left: clamp(1rem, 1.8vw, 1.75rem);
-  border-left: 1px solid rgba(255, 255, 255, 0.08);
-  min-width: 0;
-}
-
-.tituloSocial {
+.faixa {
   display: block;
-  width: 100%;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: rgba(226, 222, 240, 0.7);
-  margin-bottom: 1.1rem;
+  margin-top: 70px;
+  padding: 13px 0;
+  background: var(--cor-verde);
+  color: var(--cor-tinta);
 }
 
-.listaSocial {
-  display: flex;
-  flex-direction: column;
-  gap: 0.7rem;
-  width: 100%;
-  align-items: flex-end;
-}
-
-.itemSocial {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  width: min(100%, 19rem);
-  margin-left: auto;
-  min-height: 2.8rem;
-  padding: 0.85rem 1rem;
-  font-family: var(--font-body);
-  font-size: clamp(0.8rem, 1.2vw, 0.9rem);
-}
-
-.rotuloSocial {
-  min-width: 0;
-  font-weight: 700;
-}
-
-.handleSocial {
-  flex: 1;
-  text-align: right;
-  opacity: 0.7;
-  font-size: 0.85em;
+.textoFaixa {
+  font-size: 16px;
   font-weight: 500;
-  text-transform: none;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
-.seta {
-  font-size: 1.1rem;
-  opacity: 0.7;
-  flex-shrink: 0;
-  transition: transform var(--transition-base);
-}
-
-@media (max-width: 992px) {
-  .envoltorio {
-    display: block;
+@media (max-width: 900px) {
+  .infos {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 40px;
   }
+  .coord {
+    align-self: flex-start;
+    margin-top: 0;
+  }
+}
 
-  .corpoContato {
+@media (max-width: 520px) {
+  .infos {
     grid-template-columns: 1fr;
-  }
-
-  .blocoSocial {
-    grid-column: 1;
-    grid-row: auto;
-    align-items: stretch;
-    width: 100%;
-    margin-left: 0;
-    border-left: none;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    padding-left: 0;
-    padding-top: 2rem;
-  }
-}
-
-@media (max-width: 600px) {
-  .envoltorio {
-    padding: 1.5rem;
-  }
-
-  .titulo {
-    font-size: clamp(1.6rem, 7vw, 2.4rem);
-  }
-
-  .acoes {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .acoes > * {
-    width: 100%;
-  }
-
-  .listaSocial {
-    align-items: stretch;
-  }
-
-  .itemSocial {
-    width: 100%;
-    margin-left: 0;
-    padding: 0.85rem 1rem;
-    font-size: 0.78rem;
-  }
-
-  .rotuloSocial {
-    flex-shrink: 0;
-  }
-
-  .handleSocial {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-}
-
-@media (max-width: 380px) {
-  .envoltorio {
-    padding: 1.25rem;
   }
 }

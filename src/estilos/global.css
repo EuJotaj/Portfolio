@@ -8,40 +8,35 @@
   padding: 0;
 }
 
+/* A barra nativa fica escondida, como no site de referência: a rolagem
+   é indicada pela BarraRolagem customizada. */
 html {
-  scroll-behavior: smooth;
+  scrollbar-width: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  font-size: 16px;
+  background-color: var(--cor-fundo);
 }
 
-@media (max-width: 480px) {
-  html {
-    font-size: 15px;
-  }
+html::-webkit-scrollbar {
+  display: none;
 }
 
-@media (max-width: 360px) {
-  html {
-    font-size: 14px;
-  }
+html.rolagem-suave {
+  scroll-behavior: auto;
 }
 
 body {
-  font-family: var(--font-body);
-  background-color: #131313;
-  color: var(--color-text);
-  line-height: 1.6;
-  overflow-x: hidden;
+  font-family: var(--fonte-sans);
+  background-color: var(--cor-fundo);
+  color: var(--cor-tinta);
+  line-height: 1.5;
   min-width: 320px;
 }
 
 #root {
   min-height: 100vh;
   overflow-x: clip;
-  background-color: #131313;
 }
 
 a {
@@ -50,7 +45,8 @@ a {
 }
 
 button {
-  font-family: inherit;
+  font: inherit;
+  color: inherit;
   cursor: pointer;
   border: none;
   background: none;
@@ -59,68 +55,63 @@ button {
 img,
 picture,
 video,
-canvas,
 svg {
   display: block;
   max-width: 100%;
 }
 
-input,
-button,
-textarea,
-select {
-  font: inherit;
-}
-
-p,
 h1,
 h2,
 h3,
 h4,
-h5,
-h6 {
+p {
   overflow-wrap: break-word;
-  word-wrap: break-word;
-  hyphens: auto;
+  font-weight: inherit;
+}
+
+ul,
+ol {
+  list-style: none;
 }
 
 ::selection {
-  background: rgba(208, 188, 255, 0.3);
-  color: var(--color-text);
+  background: var(--cor-tinta);
+  color: var(--cor-fundo);
 }
 
-::-webkit-scrollbar {
-  width: 4px;
+:focus-visible {
+  outline: 2px solid var(--cor-verde);
+  outline-offset: 3px;
 }
 
-::-webkit-scrollbar-track {
-  background: transparent;
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
-::-webkit-scrollbar-thumb {
-  background: var(--color-accent);
-  border-radius: 10px;
+/* Barras de rolagem internas (modais) continuam visíveis e discretas. */
+.rolagem-interna {
+  scrollbar-width: thin;
+  scrollbar-color: var(--cor-linha) transparent;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-accent-strong);
+/* Painel de projeto aberto: a página recua como uma folha ao fundo (o
+   escurecimento vem do fundo do próprio painel).
+   A transição da regra "aberta" (600ms) vale na entrada; a da base (320ms),
+   mais curta, vale na saída. */
+[data-pagina] {
+  transform-origin: 50% var(--origem-pagina, 50vh);
+  transition: transform 320ms var(--ease-drawer);
 }
 
-@media (hover: none) and (pointer: coarse) {
-  /* Reduz scroll horizontal acidental por hovers em touch. */
-  *::-webkit-scrollbar {
-    width: 0;
-    height: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+html.painel-aberto [data-pagina] {
+  transform: scale(0.95);
+  transition-duration: 600ms;
 }

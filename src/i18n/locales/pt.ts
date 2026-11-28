@@ -1,314 +1,228 @@
 import type { Translations } from '../types';
+import { pt as v1 } from '../v1/pt';
 
 export const pt: Translations = {
   meta: {
-    title: 'JOTA | Janildo Júnior - Desenvolvedor Front-End',
+    title: 'JOTA | Janildo Júnior — Desenvolvedor Front-End',
     description:
-      'Portfólio de Janildo Júnior — experiência front-end com JavaScript e jQuery e projetos com React, Angular, Java e Spring Boot.',
-  },
-  nav: {
-    experience: 'Experiência',
-    projects: 'Projetos',
-    stack: 'Tecnologias',
-    contact: 'Contato',
+      'Portfólio de Janildo Júnior, desenvolvedor front-end em Paulista, PE. Interfaces com React, Angular e JavaScript.',
   },
   preloader: {
     loading: 'Carregando',
+    modules: ['Identidade', 'Sistemas', 'Interfaces', 'Trajetória', 'Projetos', 'Stack', 'Contato'],
+  },
+  header: {
+    menu: 'Abrir menu',
+    close: 'Fechar menu',
+    language: 'Mudar idioma para inglês',
+    available: 'Disponível para projetos',
+    nav: {
+      home: 'Home',
+      about: 'Sobre mim',
+      trajectory: 'Trajetória',
+      projects: 'Projetos',
+      tech: 'Tecnologias',
+      contact: 'Contato',
+    },
   },
   hero: {
-    role: 'Desenvolvedor Front-End',
-    viewProjects: 'Ver Projetos',
-    contactMe: 'Falar Comigo',
-    viewCv: 'Ver CV',
-    hoverHint: 'Passe o mouse',
+    eyebrow: 'Front-End Developer',
+    lines: ['Janildo Júnior, ou Jota.', 'Interfaces web pensadas', 'com cuidado, do layout', 'ao último detalhe.'],
+    viewProjects: 'Ver projetos',
+    contactMe: 'Falar comigo',
     scroll: 'Scroll',
-    marquee: 'Desenvolvedor Front-End — React · Angular · JavaScript',
+    location: 'Paulista, PE — Brasil',
   },
   about: {
-    titleLine1: 'TRANSFORMANDO',
-    titleLine2: 'DESIGNS',
-    description:
-      'Sou desenvolvedor com experiência profissional em JavaScript e jQuery e prática em projetos com React, Angular, TypeScript, Java e Spring Boot. Contribuí para a evolução de mais de 40 módulos de um ERP B2B, conectando interfaces, APIs REST e geração de documentos. Atualmente, atuo como estagiário em Suporte MAKER na Prefeitura do Paulista, apoiando softwares educacionais, programação e testes. Curso Sistemas de Informação e continuo minha formação em computação em nuvem com AWS.',
-    quote:
-      'Minha abordagem combina rigor técnico e disciplina, garantindo que cada linha de código contribua para uma experiência de usuário impecável.',
-    tags: ['#FrontendDevelopment', '#FullStackProjects', '#ContinuousLearning'],
-    stats: {
-      projects: 'Projetos em destaque',
-      experience: 'Anos de experiência',
-      stack: 'Tecnologias dominadas',
-      degree: 'Sistemas de Informação',
+    label: 'Sobre mim',
+    statement: {
+      code: 'CÓDIGO',
+      notOnly: 'não é só',
+      syntax: 'sintaxe,',
+      itIs: 'é a',
+      bridge: 'PONTE ENTRE',
+      ideas: 'IDEIAS',
+      people: 'PESSOAS',
+      real: 'reais.',
     },
-  },
-  gallery: {
-    marquee: 'PROJETOS EM DESTAQUE — CLIQUE PARA EXPLORAR',
-    titleLine1: 'PROJETOS',
-    titleLine2: 'DESTAQUE',
-    description:
-      'Explore os projetos divididos entre experiências corporativas, iniciativas pessoais e pesquisas acadêmicas. Passe o mouse no ícone ? para entender cada seção.',
-    allProjectsTitle: 'Todos os Projetos',
-    allProjectsSubtitle:
-      'Visão unificada reunindo soluções corporativas em produção, plataformas autorais e estudos acadêmicos.',
-    tooltipAriaLabel: 'Informações sobre a seção',
-    whatIsIncluded: 'O que você encontra aqui:',
-    projectCountSingular: 'projeto',
-    projectCountPlural: 'projetos',
-    categories: {
-      profissionais: {
-        title: 'Projetos Profissionais',
-        tag: 'Profissional',
-        badge: 'Carreira & Mercado',
-        description:
-          'Trabalhos desenvolvidos em ambiente corporativo, sistemas de produção em larga escala, soluções empresariais e contratos como freelancer.',
-        scope: [
-          'Sistemas ERP e plataformas B2B',
-          'Aplicações em produção com regras de negócio complexas',
-          'Projetos para clientes e empresas',
-        ],
-      },
-      portfolio: {
-        title: 'Projetos de Portfólio',
-        tag: 'Portfólio',
-        badge: 'Projetos Pessoais Robustos',
-        description:
-          'Projetos pessoais de maior envergadura e maturidade arquitetural, desenvolvidos para explorar novos ecossistemas técnicos e resolver problemas reais sem pretensão comercial imediata.',
-        scope: [
-          'Plataformas SaaS completas e multi-tenant',
-          'Arquiteturas modernas full-stack',
-          'Aplicações interativas não triviais',
-        ],
-      },
-      estudos: {
-        title: 'Estudos & Acadêmicos',
-        tag: 'Estudo',
-        badge: 'Faculdade & Aprendizado',
-        description:
-          'Projetos básicos de programação e introduções a novas linguagens, além de projetos acadêmicos e trabalhos desenvolvidos na faculdade.',
-        scope: [
-          'Projetos básicos de programação e algoritmos',
-          'Introduções e práticas com novas linguagens',
-          'Projetos de faculdade e trabalhos acadêmicos',
-          'Minijogos e exercícios práticos de lógica',
-        ],
-      },
-    },
-    filters: {
-      all: 'Todos',
-      profissionais: 'Profissionais',
-      portfolio: 'Portfólio',
-      estudos: 'Estudos',
-    },
-    clickToExplore: 'Clique para explorar',
-  },
-  showcase: {
-    titleLine1: 'PROJETOS',
-    titleLine2: 'SHOWCASE',
-    description:
-      'Passe o mouse nos thumbnails. A foto principal exibe carrossel quando há mais de uma imagem.',
-  },
-  skills: {
-    titleLine1: 'TECNO',
-    titleLine2: 'LOGIAS',
-    categories: {
-      frontend: 'front-end',
-      backend: 'back-end',
-      tools: 'ferramentas',
-    },
-    tags: {
-      javascript: ['DOM', 'Eventos', 'ES Modules'],
-      react: ['Hooks', 'Render', 'Componentes'],
-      angular: ['Signals', 'RxJS', 'Injeção'],
-      typescript: ['Typing', 'Interfaces', 'Escalabilidade'],
-      htmlCss: ['Semântica', 'Layouts', 'Acessibilidade'],
-      python: ['APIs', 'Automação', 'Scripts'],
-      tailwind: ['Tokens', 'Design', 'Responsividade'],
-      git: ['Branches', 'CI', 'Versionamento'],
-    },
-  },
-  contact: {
-    eyebrow: 'CONTATO & PARCERIAS',
-    titleLine1: 'VAMOS CRIAR',
-    titleLine2: 'ALGO',
-    titleLine3: 'EXTRAORDINÁRIO?',
-    description:
-      'Estou sempre aberto a novos desafios e colaborações que buscam elevar o padrão do desenvolvimento front-end.',
-    cta: 'ENTRAR EM CONTATO',
-    viewProjects: 'VER PROJETOS',
-    downloadCv: 'BAIXAR CV',
-    socialTitle: 'REDES & LINKS',
-    active: 'Ativo',
-    directEmail: 'E-mail direto:',
-  },
-  footer: {
-    tagline: 'Sempre entregando o melhor código.',
-    copyright: 'Todos os direitos reservados.',
-  },
-  modal: {
-    close: 'Fechar',
-    viewGithub: 'Ver no GitHub',
-    privateRepo: 'Repositório privado',
-    viewWeb: 'Visualizar na web',
-    playProject: 'Executar projeto',
-    openNewTab: 'Abrir em nova aba',
-    carouselPrev: 'Anterior',
-    carouselNext: 'Próxima',
-    slideOf: 'de',
-    viewVideo: 'Vídeo',
-    viewImages: 'Imagens',
-    videoLabel: 'Demonstração em vídeo do projeto',
-    securityNote: 'Aviso de segurança:',
-  },
-  cvModal: {
-    title: 'Currículo',
-    description: 'Escolha a área de atuação e o idioma do PDF.',
-    profile: 'Área de atuação',
-    language: 'Idioma do PDF',
-    profiles: { frontend: 'Front-end', fullstack: 'Full-stack' },
-    languages: { pt: 'Português', en: 'Inglês' },
-    download: 'Baixar PDF',
-    close: 'Fechar',
-    openInNewTab: 'Abrir em nova aba',
-  },
-  projects: {
-    motionstudio: {
-      title: 'Motion Studio',
-      description:
-        'Editor visual para criar sites e animações no navegador, pensado para simplificar a passagem do design à implementação. Organizei a experiência em páginas, seções e camadas editáveis, com biblioteca de movimentos, linha do tempo de keyframes, sincronização de animações e catálogo de componentes React Bits. O projeto permite visualizar e testar o movimento durante a criação e exportar tanto o documento editável quanto um site completo em ZIP, além de capturas estáticas em diversos formatos.',
-      shortDescription:
-        'Editor visual de sites com camadas, timeline de animação, React Bits e exportação do projeto.',
-    },
-    fincontrol: {
-      title: 'FinControl',
-      description:
-        'Ecossistema financeiro SaaS e multi-tenant focado em gestão de transações, faturamento corporativo e controle de workspaces. Fui responsável pela concepção da arquitetura ponta a ponta, implementando um backend robusto em Spring Boot integrado a um banco de dados MySQL com isolamento dinâmico de dados por inquilino (TenantResolver). No ecossistema front-end, desenhei uma SPA de alta performance utilizando Angular 21 e Tailwind CSS, aplicando conceitos avançados de Lazy Loading, otimização de rotas protegidas por Guards e interceptores HTTP para injeção e validação automatizada de segurança baseada em tokens JWT. Implementei módulos críticos de fluxo de caixa, cartões de crédito e faturas automatizadas, incluindo a integração completa com o ecossistema de pagamentos e cobranças do MercadoPago SDK. Desenvolvi funcionalidades de comunicação em tempo real via WebSockets (STOMP/SockJS) para disparos instantâneos de notificações e atualizações de dashboards analíticos. Traduzi regras de negócios financeiras complexas em componentes reutilizáveis (Reactive Forms estruturados em arquitetura Core/Shared/Features), entregando uma plataforma modular de alta escalabilidade preparada para suportar operações multi-empresas com foco em performance e concisão de dados.',
-      shortDescription:
-        'Ecossistema financeiro SaaS multi-tenant com Angular, Spring Boot e integração MercadoPago.',
-    },
-    seakalm: {
-      title: 'SeaKalm',
-      description:
-        'Plataforma de histórias infantis para crianças com necessidades especiais e dificuldade de concentração, com experiência visual acolhedora.',
-      shortDescription:
-        'Histórias infantis para crianças com necessidades especiais e dificuldade de concentração.',
-    },
-    sonorus: {
-      title: 'Sonorus',
-      description:
-        'Gerador de áudio Text to Speech com múltiplas vozes e idiomas, sem restrição prática de caracteres.',
-      shortDescription: 'Gerador de áudio Text to Speech com várias vozes e idiomas.',
-    },
-    mario: {
-      title: 'Mario Jump',
-      description:
-        'Projeto acadêmico inspirado no jogo offline do navegador, recriado com Mario para praticar lógica de colisão e animações.',
-      shortDescription: 'Jogo estilo dinossauro do Chrome com o personagem Mario.',
-    },
-    omsys: {
-      title: 'ERP B2B PROFISSIONAL',
-      description:
-        'ERP B2B para comércio exterior e logística, desenvolvido no contexto da minha atuação na Ômega Comércio Exterior & Logística. Contribuí para o desenvolvimento e a evolução de mais de 40 módulos voltados a processos financeiros, jurídicos e de controladoria. Desenvolvi interfaces, dashboards e componentes reutilizáveis com JavaScript e jQuery para padronizar os módulos. Integrei as interfaces com APIs REST e dados JSON e trabalhei em fluxos de propostas comerciais, faturamento e geração de documentos XML e PDF.',
-      shortDescription:
-        'ERP B2B para comércio exterior: JavaScript, jQuery, APIs REST e mais de 40 módulos operacionais.',
-      aviso:
-        'Os dados exibidos nas imagens após o login foram alterados por questões de segurança.',
-    },
-    imip: {
-      title: 'AVENTURA DAS LETRAS (IMIP)',
-      description:
-        'Plataforma web educacional e gamificada de alta usabilidade voltada para a alfabetização infantil de crianças em contexto hospitalar no IMIP. Desenvolvida em um formato colaborativo em grupo, participei ativamente da arquitetura full-stack, design de experiência (UX) e engenharia do ecossistema, combinando uma interface lúdica em React com um backend estruturado em Flask e persistência de dados em MySQL. Colaborei no desenho e na implementação de uma estrutura modular dividida em duas personas críticas: o portal do Explorador (aluno), com trilhas de aprendizagem dinâmicas, quizzes visuais, sistemas de vidas, recompensas por moedas e loja de itens; e o Painel do Educador (professor), com gestão de missões, criação de perguntas, acompanhamento de progresso e suporte via assistente virtual integrado com Inteligência Artificial. Priorizamos navegação fluida, acessível e otimizada para dispositivos móveis, garantindo um ambiente de aprendizagem escalável, seguro e altamente motivador durante internações.',
-      shortDescription:
-        'Plataforma gamificada para alfabetização infantil no hospital, com React, Flask e MySQL.',
-    },
+    fromLabel: 'De',
+    fromPlace: 'Paulista, PE',
+    toLabel: 'Para',
+    toPlace: 'qualquer tela',
+    toCoords: '(Desktop · Tablet · Mobile)',
+    whoLabel: 'Quem sou',
+    bio: 'Sou desenvolvedor front-end e curso Sistemas de Informação. Trabalho com JavaScript, React e Angular e também transito pelo back-end com Java, Spring Boot e Python. Já ajudei a evoluir um ERP B2B com mais de 40 módulos e hoje apoio tecnologia educacional na Prefeitura do Paulista.',
+    facts: [
+      { label: 'Base', value: 'Paulista, PE' },
+      { label: 'Foco', value: 'Front-End' },
+      { label: 'Formação', value: 'Sistemas de Informação' },
+      { label: 'Estudando', value: 'Cloud com AWS' },
+    ],
   },
   trajectory: {
-    details: 'Ver detalhes',
-    hideDetails: 'Fechar detalhes',
-    title: 'Trajetória profissional',
-    description: 'Selecione uma etapa para explorar minha atuação e minha formação.',
-    work: 'Experiência',
-    learning: 'Formação',
+    title: 'Trajetória',
+    label: 'Experiência & formação',
+    intro: ['Do suporte em redes ao desenvolvimento web:', 'o caminho até aqui, um ponto de cada vez.'],
+    scrollHint: 'Role para desenhar o caminho',
     current: 'Em atuação',
     ongoing: 'Em formação',
-    completed: 'Experiência concluída',
-    previous: 'Etapa anterior',
-    next: 'Próxima etapa',
-    stages: 'Etapas da trajetória',
-    skills: 'Tecnologias e competências',
+    completed: 'Concluído',
+    cards: {
+      exp2: 'Base técnica em redes, comunicações e suporte, onde a disciplina virou método de trabalho.',
+      exp1: 'Evolução de mais de 40 módulos de um ERP B2B, ligando interfaces, APIs REST e geração de documentos.',
+      exp0: 'Desenvolvimento de software educacional, programação, testes e suporte em espaços de aprendizagem.',
+      exp4: 'Formação em computação em nuvem com foco em AWS e Python.',
+      exp3: 'Base em aplicações web, APIs e engenharia de sistemas.',
+    },
   },
-  experience: {
-    exp0: {
-      shortCompany: 'Prefeitura do Paulista',
-      periodShort: 'SET 2026 — ATUAL',
-      highlights: [
-        'Apoio ao desenvolvimento de softwares educacionais, programação e testes.',
-        'Suporte aos usuários, manutenção e configuração de equipamentos.',
-        'Apoio à infraestrutura de redes e cabeamento.',
-      ],
-      skills: ['Software educacional', 'Programação', 'Testes', 'Suporte técnico', 'Redes'],
-      period: 'SETEMBRO 2026 — ATUAL',
-      company: 'Prefeitura da Cidade do Paulista',
-      role: 'Estagiário em Suporte MAKER',
-      description:
-        'Apoio o desenvolvimento de softwares educacionais, a programação e os testes na Gerência de Espaços Ampliados de Aprendizagem. Presto suporte técnico aos usuários, mantenho e configuro equipamentos e apoio a infraestrutura de redes e cabeamento em Paulista, PE.',
+  projectsSection: {
+    title: 'Projetos',
+    label: 'Projetos selecionados',
+    intro: ['Quatro projetos em destaque, cada um com', 'contexto, stack e prints. O resto fica logo abaixo.'],
+    number: 'Número',
+    project: 'Projeto',
+    aboutProject: 'Sobre o projeto',
+    viewProject: 'Ver projeto',
+    github: 'GitHub',
+    privateRepo: 'Repositório privado',
+    web: 'Abrir site',
+    play: 'Jogar',
+    more: 'Mais projetos',
+    open: 'Abrir',
+    close: 'Fechar',
+    columns: { project: 'Projeto', category: 'Categoria', stack: 'Stack', year: 'Ano' },
+    captions: ['Tela principal', 'Detalhe de interação', 'Mais uma tela'],
+    marqueeView: 'Ver projeto',
+    marqueeTalk: 'Vamos conversar',
+    inProduction: 'Em produção',
+    categories: {
+      profissionais: 'Profissional',
+      freelance: 'Freelance',
+      portfolio: 'Portfólio',
+      estudos: 'Estudo',
     },
-    exp1: {
-      shortCompany: 'Ômega',
-      periodShort: '2025 — 2026',
-      highlights: [
-        'Contribuição para mais de 40 módulos de um ERP B2B financeiro, jurídico e de controladoria.',
-        'Interfaces, dashboards e componentes reutilizáveis com JavaScript e jQuery.',
-        'Integrações REST e JSON, propostas comerciais, faturamento e documentos XML/PDF.',
-      ],
-      skills: ['JavaScript', 'jQuery', 'APIs REST', 'JSON', 'XML / PDF'],
-      period: 'JULHO 2025 — JUNHO 2026',
-      company: 'Ômega Comércio Exterior & Logística',
-      role: 'Desenvolvedor Front-End',
-      description:
-        'Contribuí para o desenvolvimento e a evolução de mais de 40 módulos de um ERP B2B para processos financeiros, jurídicos e de controladoria. Desenvolvi interfaces, dashboards e componentes reutilizáveis com JavaScript e jQuery, integrações com APIs REST e JSON e fluxos de propostas comerciais, faturamento e geração de documentos XML e PDF em Recife, PE.',
+    featured: {
+      zjtechpdv: {
+        rows: [
+          ['Tipo', 'PDV local full stack + instalador Windows'],
+          ['Stack', 'TypeScript · React · Node.js · SQLite'],
+          ['Porte', '~15 mil linhas · 44 rotas · 17 tabelas'],
+          ['Qualidade', 'v1.1.0 · 32 testes automatizados'],
+          ['Situação', 'Em produção · NFC-e em validação'],
+        ],
+        summary: [
+          'Ponto de venda para conveniências que roda',
+          'num único PC: caixa, estoque, turnos, relatórios,',
+          'impressão térmica, backups e NFC-e em demonstração.',
+        ],
+      },
+      motionstudio: {
+        rows: [
+          ['Tipo', 'Editor visual de sites'],
+          ['Stack', 'React · TypeScript · Vite'],
+          ['Animação', 'Web Animations API'],
+          ['Recursos', 'Camadas · Timeline · Exportação'],
+          ['Ano', '2026'],
+        ],
+        summary: [
+          'Um editor visual de sites com camadas, timeline',
+          'de animação, componentes do React Bits e',
+          'exportação do projeto pronto para publicar.',
+        ],
+      },
+      fincontrol: {
+        rows: [
+          ['Tipo', 'SaaS financeiro multi-tenant'],
+          ['Front-end', 'Angular'],
+          ['Back-end', 'Java · Spring Boot'],
+          ['Pagamentos', 'Integração MercadoPago'],
+          ['Ano', '2026'],
+        ],
+        summary: [
+          'Ecossistema financeiro SaaS multi-tenant, com',
+          'front em Angular, back-end em Spring Boot e',
+          'pagamentos integrados via MercadoPago.',
+        ],
+      },
+      omsys: {
+        rows: [
+          ['Tipo', 'ERP para comércio exterior'],
+          ['Stack', 'JavaScript · jQuery · HTML5 · CSS3'],
+          ['Integração', 'APIs REST'],
+          ['Escala', '40+ módulos operacionais'],
+          ['Empresa', 'Ômega Comércio Exterior'],
+        ],
+        summary: [
+          'ERP B2B para comércio exterior, com mais de 40',
+          'módulos operacionais, integração via APIs REST',
+          'e geração automática de documentos.',
+        ],
+      },
     },
-    exp2: {
-      shortCompany: 'Exército Brasileiro',
-      periodShort: '2024 — 2025',
-      highlights: [
-        'Manutenção de redes e suporte em ambientes de comunicação crítica.',
-        'Atuação técnica em operações de comunicações e suporte.',
-        'Reconhecimento com Honra ao Mérito por desempenho técnico e disciplina.',
-      ],
-      skills: ['Redes', 'Suporte técnico', 'Comunicações'],
-      period: '2024 — 2025',
-      company: 'Exército Brasileiro',
-      role: 'Soldado de Comunicações & Redes',
-      description:
-        'Atuação técnica em manutenção de redes e suporte em ambientes de comunicação crítica. Reconhecido com Honra ao Mérito por disciplina e desempenho técnico.',
-    },
-    exp3: {
-      shortCompany: 'UNINASSAU',
-      periodShort: 'CONCLUSÃO: 2028',
-      highlights: [
-        'Bacharelado em Sistemas de Informação em andamento.',
-        'Prática em aplicações web, integração de interfaces e APIs e persistência de dados.',
-        'Conclusão prevista para novembro de 2028.',
-      ],
-      skills: ['Sistemas de Informação', 'Aplicações web', 'APIs', 'Persistência de dados'],
-      period: 'EM ANDAMENTO — CONCLUSÃO PREVISTA: NOVEMBRO 2028',
-      company: 'UNINASSAU',
-      role: 'Bacharelado em Sistemas de Informação',
-      description:
-        'Graduação em andamento, com prática em desenvolvimento de aplicações web, integração de interfaces e APIs e persistência de dados. Conclusão prevista para novembro de 2028.',
-    },
-    exp4: {
-      shortCompany: 'Projeto Start',
-      periodShort: '2026 — 2027',
-      highlights: [
-        'Formação em computação em nuvem com AWS pelo Projeto Start / Rede Cidadã.',
-        'Curso em andamento, com conclusão prevista para janeiro de 2027.',
-      ],
-      skills: ['Cloud Computing', 'AWS', 'Python'],
-      period: 'AGOSTO 2026 — JANEIRO 2027 (PREVISÃO)',
-      company: 'Projeto Start · Rede Cidadã',
-      role: 'Cloud Computing com AWS',
-      description:
-        'Formação em Cloud Computing com AWS pelo Projeto Start / Rede Cidadã. O curso está em andamento, com conclusão prevista para janeiro de 2027.',
-    },
-
   },
+  tech: {
+    title: 'Tecnologias',
+    label: 'Stack & ferramentas',
+    intro: ['As ferramentas que uso no dia a dia,', 'organizadas como um sistema em órbita.'],
+    core: 'System / Core',
+    count: '11 tecnologias · 10 ativas',
+    active: 'Active',
+    learning: 'Learning',
+    modules: [
+      {
+        title: 'Front-End / Module 01',
+        id: 'ID: FE-STACK-A01',
+        lines: ['Interfaces com React, Angular', 'e TypeScript, do componente', 'ao layout responsivo.'],
+      },
+      { title: 'Back-End / Module 02', id: 'ID: BE-API-B02', lines: ['APIs e automações com', 'Java, Spring Boot e Python.'] },
+      {
+        title: 'Ferramentas / Module 03',
+        id: 'ID: TOOLS-C03',
+        lines: ['Git e GitHub para versionar', 'todo projeto, do início ao fim.'],
+      },
+      { title: 'Nuvem / Module 04', id: 'ID: CLOUD-D04', lines: ['Estudando AWS e computação', 'em nuvem no Projeto Start.'] },
+    ],
+    footnote: '(Stack sempre em evolução)',
+    range: 'T1 2023 — T4 2026',
+  },
+  contact: {
+    title: 'Contato',
+    label: 'Vamos conversar',
+    line1: 'Tem um projeto',
+    line2: 'em mente?',
+    script: 'vamos criar juntos.',
+    sendEmail: 'Enviar e-mail',
+    downloadCv: 'Baixar CV',
+    email: 'E-mail',
+    base: 'Base',
+    marquee: 'Vamos conversar — Disponível para projetos — ',
+  },
+  footer: {
+    script: 'Até a próxima,',
+    thanks: 'Obrigado por chegar até aqui.',
+    sub: 'Me chama para tirar uma ideia do papel.',
+    nav: 'Navegação',
+    contact: 'Contato',
+    social: 'Redes',
+    status: 'Status',
+    available: 'Disponível para projetos',
+    role: 'Estagiário em Suporte MAKER',
+    org: 'Prefeitura do Paulista',
+    studying: 'Estudando AWS · Projeto Start',
+    downloadCv: 'Baixar CV',
+    marquee: 'Janildo Júnior — Jota — Front-End — ',
+    copyright: 'Todos os direitos reservados.',
+    credit: 'Design & código por Jota · Feito em Paulista, PE',
+    backToTop: 'Voltar ao topo',
+  },
+  modal: v1.modal,
+  cvModal: v1.cvModal,
+  categoryTags: {
+    profissionais: v1.gallery.categories.profissionais.tag,
+    freelance: v1.gallery.categories.freelance.tag,
+    portfolio: v1.gallery.categories.portfolio.tag,
+    estudos: v1.gallery.categories.estudos.tag,
+  },
+  projects: v1.projects,
+  experience: v1.experience,
 };

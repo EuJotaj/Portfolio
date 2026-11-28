@@ -1,0 +1,17 @@
+.faixa {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+.trilho {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.unidade {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}

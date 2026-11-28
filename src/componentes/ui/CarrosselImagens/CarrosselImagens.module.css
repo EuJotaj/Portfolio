@@ -2,114 +2,108 @@
   position: relative;
   width: 100%;
   height: 100%;
+  min-height: 320px;
   overflow: hidden;
-  background: var(--color-bg-card);
-}
-
-.imagem {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  background: var(--cor-placeholder);
 }
 
 .carrosselAjustado {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  background: var(--cor-escuro);
+}
+
+.imagem {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  min-height: 0;
-  max-height: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: top center;
 }
 
 .imagemAjustada {
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: 100%;
   object-fit: contain;
   object-position: center;
-  display: block;
 }
 
 .botaoNav {
   position: absolute;
   top: 50%;
-  transform: translateY(-50%);
   z-index: 2;
-  width: clamp(36px, 8vw, 44px);
-  height: clamp(36px, 8vw, 44px);
-  border-radius: 50%;
-  background: rgba(14, 14, 14, 0.75);
-  border: 1px solid var(--color-border);
-  color: var(--color-text);
-  font-size: 1.5rem;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-top: -23px;
+  border-radius: 10px;
+  background: rgb(28 28 28 / 0.82);
+  backdrop-filter: blur(8px);
+  color: var(--cor-branco);
+  font-size: 26px;
   line-height: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   transition:
-    border-color var(--transition-base),
-    background var(--transition-base);
+    background-color 200ms ease,
+    transform 160ms var(--ease-out);
 }
 
-.botaoNav:hover {
-  border-color: var(--color-accent-strong);
-  background: rgba(160, 120, 255, 0.2);
+.botaoNav:active {
+  transform: scale(0.94);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .botaoNav:hover {
+    background: var(--cor-verde);
+    color: var(--cor-tinta);
+  }
 }
 
 .anterior {
-  left: var(--space-sm);
+  left: 16px;
 }
 
 .proximo {
-  right: var(--space-sm);
+  right: 16px;
 }
 
 .pontos {
   position: absolute;
-  bottom: var(--space-sm);
   left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 0.375rem;
+  bottom: 18px;
   z-index: 2;
+  display: flex;
+  gap: 6px;
+  translate: -50% 0;
+  padding: 8px 10px;
+  border-radius: 999px;
+  background: rgb(28 28 28 / 0.6);
+  backdrop-filter: blur(8px);
 }
 
 .ponto {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.35);
-  border: none;
-  padding: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.4);
   transition:
-    background var(--transition-base),
-    transform var(--transition-base);
+    width 300ms var(--ease-out),
+    background-color 200ms ease;
 }
 
 .pontoAtivo {
-  background: var(--color-accent-strong);
-  transform: scale(1.2);
+  width: 22px;
+  background: var(--cor-verde);
 }
 
 .contador {
   position: absolute;
-  top: var(--space-sm);
-  right: var(--carousel-counter-right, var(--space-sm));
+  right: 16px;
+  bottom: 18px;
   z-index: 2;
-  font-size: 0.6875rem;
-  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 3px;
+  background: var(--cor-tinta);
+  color: var(--cor-branco);
+  font-size: 11px;
+  font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--color-text);
-  background: rgba(14, 14, 14, 0.75);
-  padding: 0.375rem 0.625rem;
-  border-radius: var(--radius-sm);
-}
-
-@media (max-width: 480px) {
-  .botaoNav {
-    font-size: 1.125rem;
-  }
 }

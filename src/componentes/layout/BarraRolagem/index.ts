@@ -1,0 +1,1 @@
+export { BarraRolagem } from './BarraRolagem';

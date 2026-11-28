@@ -1,44 +1,45 @@
-import type { SkillItem, SocialLink } from '@/tipos';
+import type { SocialLink, TecnologiaOrbita } from '@/tipos';
 import { LINKS } from './recursos';
-
-export const SKILLS: SkillItem[] = [
-  { id: 's1', name: 'JavaScript', level: 89, experience: '3+', tagKey: 'javascript', category: 'frontend' },
-  { id: 's2', name: 'React', level: 78, experience: '3+', tagKey: 'react', category: 'frontend' },
-  { id: 's3', name: 'Angular', level: 80, experience: '2+', tagKey: 'angular', category: 'frontend' },
-  { id: 's4', name: 'TypeScript', level: 79, experience: '3+', tagKey: 'typescript', category: 'frontend' },
-  { id: 's5', name: 'HTML5 / CSS3', level: 97, experience: '3+', tagKey: 'htmlCss', category: 'frontend' },
-  { id: 's6', name: 'Python', level: 57, experience: '2+', tagKey: 'python', category: 'backend' },
-  { id: 's7', name: 'Tailwind CSS', level: 55, experience: '1+', tagKey: 'tailwind', category: 'frontend' },
-  { id: 's8', name: 'Git / GitHub', level: 85, experience: '3+', tagKey: 'git', category: 'tools' },
-];
-
-export const TECH_MARQUEE = [
-  'JavaScript',
-  'React',
-  'Angular',
-  'HTML5',
-  'CSS3',
-  'Tailwind',
-  'Python',
-  'GitHub',
-] as const;
 
 export const SOCIAL_LINKS: SocialLink[] = [
   { id: 'github', label: 'GitHub', href: LINKS.github, handle: '@EuJotaj' },
-  {
-    id: 'linkedin',
-    label: 'LinkedIn',
-    href: LINKS.linkedin,
-    handle: 'Janildo Júnior',
-  },
-  { id: 'email', label: 'Email', href: 'mailto:jjcalluete@gmail.com', handle: LINKS.email },
+  { id: 'linkedin', label: 'LinkedIn', href: LINKS.linkedin, handle: 'Janildo Júnior' },
 ];
 
-export const EXPERIENCE_IDS = ['exp0', 'exp1', 'exp2', 'exp3', 'exp4'] as const;
+/** Projetos em destaque (com apresentação completa) — o resto vai para o collapse. */
+export const PROJETOS_DESTAQUE = ['zjtechpdv', 'motionstudio', 'fincontrol', 'omsys'] as const;
+export const PROJETOS_EXTRAS = ['seakalm', 'sonorus', 'mario', 'imip'] as const;
 
-export const STATS_VALUES = [
-  { id: 'projects', value: '5+' },
-  { id: 'experience', value: '1+' },
-  { id: 'stack', value: '8+' },
-  { id: 'degree', value: 'SI' },
+export const CORES_FAIXA_PROJETO = ['#4ADE2E', '#FF2E7E', '#FFD60A'] as const;
+
+/** Ordem cronológica dos cards da trajetória (ids de i18n.experience). */
+export const ORDEM_TRAJETORIA = [
+  { id: 'exp2', ano: '2024', status: 'completed' },
+  { id: 'exp1', ano: '2025', status: 'completed' },
+  { id: 'exp0', ano: '2026', status: 'current' },
+  { id: 'exp4', ano: '2026', status: 'ongoing' },
+  { id: 'exp3', ano: '2028', status: 'ongoing' },
 ] as const;
+
+/** Posições dos cards sobre o canvas da trajetória (design 1728 × 1700). */
+export const POSICOES_TRAJETORIA = [
+  { x: 120 / 1728, y: 60 / 1700 },
+  { x: 1160 / 1728, y: 280 / 1700 },
+  { x: 240 / 1728, y: 640 / 1700 },
+  { x: 1100 / 1728, y: 1020 / 1700 },
+  { x: 380 / 1728, y: 1300 / 1700 },
+] as const;
+
+export const TECNOLOGIAS: TecnologiaOrbita[] = [
+  { id: 'react', nome: 'React', raio: 0.268, angulo: -90, ativa: true, grupo: 0 },
+  { id: 'typescript', nome: 'TypeScript', raio: 0.268, angulo: 30, ativa: true, grupo: 0 },
+  { id: 'javascript', nome: 'JavaScript', raio: 0.268, angulo: 150, ativa: true, grupo: 0 },
+  { id: 'angular', nome: 'Angular', raio: 0.393, angulo: -35, ativa: true, grupo: 0 },
+  { id: 'html', nome: 'HTML5 · CSS3', raio: 0.393, angulo: -145, ativa: true, grupo: 0 },
+  { id: 'tailwind', nome: 'Tailwind CSS', raio: 0.393, angulo: 15, ativa: true, grupo: 0 },
+  { id: 'java', nome: 'Java', raio: 0.393, angulo: 165, ativa: true, grupo: 1 },
+  { id: 'python', nome: 'Python', raio: 0.393, angulo: 90, ativa: true, grupo: 1 },
+  { id: 'spring', nome: 'Spring Boot', raio: 0.5, angulo: -60, ativa: true, grupo: 1 },
+  { id: 'git', nome: 'Git · GitHub', raio: 0.5, angulo: -120, ativa: true, grupo: 2 },
+  { id: 'aws', nome: 'AWS', raio: 0.5, angulo: 60, ativa: false, grupo: 3 },
+];

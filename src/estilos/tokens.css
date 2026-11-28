@@ -1,53 +1,41 @@
 :root {
-  --color-bg: #131313;
-  --color-bg-elevated: #1b1b1b;
-  --color-bg-card: #1b1b1b;
-  --color-surface: #131313;
-  --color-surface-lowest: #0e0e0e;
-  --color-surface-high: #2a2a2a;
+  /* Cores — design Portfólio JOTA v2 */
+  --cor-fundo: #f2f2f2;
+  --cor-tinta: #1c1c1c;
+  --cor-botao: #3a3a3a;
+  --cor-suave: #6b6b6b;
+  --cor-apagada: #8a8a8a;
+  --cor-linha: #cccccc;
+  --cor-placeholder: #e3e3e3;
+  --cor-escuro: #0e0e0e;
+  --cor-escuro-2: #161616;
+  --cor-linha-escura: #2a2a2a;
+  --cor-borda-escura: #3a3a3a;
+  --cor-verde: #4ade2e;
+  --cor-rosa: #ff2e7e;
+  --cor-amarelo: #ffd60a;
+  --cor-branco: #ffffff;
 
-  --color-accent: #d0bcff;
-  --color-accent-strong: #a078ff;
-  --color-accent-dim: rgba(208, 188, 255, 0.15);
-  --color-accent-glow: rgba(160, 120, 255, 0.35);
+  /* Tipografia */
+  --fonte-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fonte-script: 'Pinyon Script', 'Snell Roundhand', cursive;
+  --fonte-serif: 'Instrument Serif', Georgia, serif;
 
-  --color-secondary: #4cd7f6;
-  --color-secondary-dim: rgba(76, 215, 246, 0.12);
+  /* Escala fluida (base 1920) */
+  --pad: clamp(20px, 5vw, 96px);
+  --titulo-script: clamp(88px, 14.06vw, 270px);
+  --texto-destaque: clamp(22px, 1.77vw, 34px);
+  --texto-grande: clamp(28px, 2.1vw, 40px);
 
-  --color-text: #e2e2e2;
-  --color-text-muted: #cbc3d7;
-  --color-text-dim: #737373;
-  --color-border: rgba(255, 255, 255, 0.08);
+  /* Movimento — emilkowalski/skills */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 
-  --font-display: 'Inter', system-ui, sans-serif;
-  --font-body: 'Inter', system-ui, sans-serif;
-  --font-label: 'Space Grotesk', sans-serif;
-
-  /* Fluid spacing — escala automaticamente entre 360px e 1440px. */
-  --space-xs: clamp(0.375rem, 0.3rem + 0.4vw, 0.5rem);
-  --space-sm: clamp(0.625rem, 0.5rem + 0.8vw, 1rem);
-  --space-md: clamp(1rem, 0.8rem + 1.2vw, 1.5rem);
-  --space-lg: clamp(1.5rem, 1.1rem + 2vw, 2.5rem);
-  --space-xl: clamp(2rem, 1.4rem + 3.2vw, 4rem);
-  --space-2xl: clamp(3rem, 2rem + 5vw, 6rem);
-  --space-3xl: clamp(4rem, 2.4rem + 8vw, 10rem);
-
-  --gutter: clamp(0.75rem, 3vw, 3rem);
-
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 16px;
-
-  --header-height: clamp(58px, 7vw, 72px);
-  --max-width: 94vw;
-
-  --transition-fast: 150ms ease;
-  --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-slow: 600ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-@media (max-width: 480px) {
-  :root {
-    --gutter: 1rem;
-  }
+  --header-height: 96px;
+  --z-header: 50;
+  --z-menu: 60;
+  --z-modal: 80;
+  --z-barra: 1000;
+  --z-preloader: 2000;
 }

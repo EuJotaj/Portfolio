@@ -1,173 +1,136 @@
+import type { Translations as TraducoesV1, ProjectTranslation, ExperienceTranslation } from './v1/types';
+
 export type Locale = 'pt' | 'en';
+export type { ProjectTranslation, ExperienceTranslation };
 
-export interface ProjectTranslation {
-  title: string;
-  description: string;
-  shortDescription: string;
-  aviso?: string;
-}
+export type IdSecao = 'home' | 'about' | 'trajectory' | 'projects' | 'tech' | 'contact';
+export type IdCategoria = 'profissionais' | 'freelance' | 'portfolio' | 'estudos';
 
-export interface ExperienceTranslation {
-  shortCompany: string;
-  periodShort: string;
-  highlights: string[];
-  skills: string[];
-  period: string;
-  company: string;
-  role: string;
-  description: string;
-}
-
-export interface CategoryExplanation {
-  title: string;
-  tag: string;
-  badge: string;
-  description: string;
-  scope: string[];
+export interface ProjetoDestaque {
+  rows: [string, string][];
+  summary: string[];
 }
 
 export interface Translations {
-  meta: {
-    title: string;
-    description: string;
-  };
-  nav: {
-    experience: string;
-    projects: string;
-    stack: string;
-    contact: string;
-  };
+  meta: TraducoesV1['meta'];
   preloader: {
     loading: string;
+    modules: string[];
+  };
+  header: {
+    menu: string;
+    close: string;
+    language: string;
+    available: string;
+    nav: Record<IdSecao, string>;
   };
   hero: {
-    role: string;
+    eyebrow: string;
+    lines: string[];
     viewProjects: string;
     contactMe: string;
-    viewCv: string;
-    hoverHint: string;
     scroll: string;
-    marquee: string;
+    location: string;
   };
   about: {
-    titleLine1: string;
-    titleLine2: string;
-    description: string;
-    quote: string;
-    tags: string[];
-    stats: {
-      projects: string;
-      experience: string;
-      stack: string;
-      degree: string;
+    label: string;
+    statement: {
+      code: string;
+      notOnly: string;
+      syntax: string;
+      itIs: string;
+      bridge: string;
+      ideas: string;
+      people: string;
+      real: string;
     };
+    fromLabel: string;
+    fromPlace: string;
+    toLabel: string;
+    toPlace: string;
+    toCoords: string;
+    whoLabel: string;
+    bio: string;
+    facts: { label: string; value: string }[];
   };
-  gallery: {
-    marquee: string;
-    titleLine1: string;
-    titleLine2: string;
-    description: string;
-    allProjectsTitle: string;
-    allProjectsSubtitle: string;
-    tooltipAriaLabel: string;
-    whatIsIncluded: string;
-    projectCountSingular: string;
-    projectCountPlural: string;
-    categories: {
-      profissionais: CategoryExplanation;
-      portfolio: CategoryExplanation;
-      estudos: CategoryExplanation;
-    };
-    filters: {
-      all: string;
-      profissionais: string;
-      portfolio: string;
-      estudos: string;
-    };
-    clickToExplore: string;
-  };
-  showcase: {
-    titleLine1: string;
-    titleLine2: string;
-    description: string;
-  };
-  skills: {
-    titleLine1: string;
-    titleLine2: string;
-    categories: {
-      frontend: string;
-      backend: string;
-      tools: string;
-    };
-    tags: {
-      javascript: string[];
-      react: string[];
-      angular: string[];
-      typescript: string[];
-      htmlCss: string[];
-      python: string[];
-      tailwind: string[];
-      git: string[];
-    };
-  };
-  contact: {
-    eyebrow: string;
-    titleLine1: string;
-    titleLine2: string;
-    titleLine3: string;
-    description: string;
-    cta: string;
-    viewProjects: string;
-    downloadCv: string;
-    socialTitle: string;
-    active: string;
-    directEmail?: string;
-  };
-  footer: {
-    tagline: string;
-    copyright: string;
-  };
-  modal: {
-    close: string;
-    viewGithub: string;
-    privateRepo: string;
-    viewWeb: string;
-    playProject: string;
-    openNewTab: string;
-    carouselPrev: string;
-    carouselNext: string;
-    slideOf: string;
-    viewVideo: string;
-    viewImages: string;
-    videoLabel: string;
-    securityNote: string;
-  };
-  cvModal: {
-    title: string;
-    description: string;
-    profile: string;
-    language: string;
-    profiles: { frontend: string; fullstack: string };
-    languages: { pt: string; en: string };
-    download: string;
-    close: string;
-    openInNewTab: string;
-  };
-  projects: Record<string, ProjectTranslation>;
-  experience: Record<string, ExperienceTranslation>;
   trajectory: {
-    details: string;
-    hideDetails: string;
     title: string;
-    description: string;
-    work: string;
-    learning: string;
+    label: string;
+    intro: string[];
+    scrollHint: string;
     current: string;
     ongoing: string;
     completed: string;
-    previous: string;
-    next: string;
-    stages: string;
-    skills: string;
+    cards: Record<string, string>;
   };
+  projectsSection: {
+    title: string;
+    label: string;
+    intro: string[];
+    number: string;
+    project: string;
+    aboutProject: string;
+    viewProject: string;
+    github: string;
+    privateRepo: string;
+    web: string;
+    play: string;
+    more: string;
+    open: string;
+    close: string;
+    columns: { project: string; category: string; stack: string; year: string };
+    captions: string[];
+    marqueeView: string;
+    marqueeTalk: string;
+    inProduction: string;
+    categories: Record<IdCategoria, string>;
+    featured: Record<string, ProjetoDestaque>;
+  };
+  tech: {
+    title: string;
+    label: string;
+    intro: string[];
+    core: string;
+    count: string;
+    active: string;
+    learning: string;
+    modules: { title: string; id: string; lines: string[] }[];
+    footnote: string;
+    range: string;
+  };
+  contact: {
+    title: string;
+    label: string;
+    line1: string;
+    line2: string;
+    script: string;
+    sendEmail: string;
+    downloadCv: string;
+    email: string;
+    base: string;
+    marquee: string;
+  };
+  footer: {
+    script: string;
+    thanks: string;
+    sub: string;
+    nav: string;
+    contact: string;
+    social: string;
+    status: string;
+    available: string;
+    role: string;
+    org: string;
+    studying: string;
+    downloadCv: string;
+    marquee: string;
+    copyright: string;
+    credit: string;
+    backToTop: string;
+  };
+  modal: TraducoesV1['modal'];
+  cvModal: TraducoesV1['cvModal'];
+  categoryTags: Record<IdCategoria, string>;
+  projects: Record<string, ProjectTranslation>;
+  experience: Record<string, ExperienceTranslation>;
 }

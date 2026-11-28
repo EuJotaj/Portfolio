@@ -1,0 +1,1 @@
+export { FaixaVelocidade } from './FaixaVelocidade';

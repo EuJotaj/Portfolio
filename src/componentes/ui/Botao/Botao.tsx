@@ -1,49 +1,49 @@
-import type { ReactNode } from 'react';
-import { motion } from 'framer-motion';
+import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react';
 import { cn } from '@/biblioteca/cn';
 import styles from './Botao.module.css';
 
-type VarianteBotao = 'primary' | 'outline' | 'ghost';
+type Variante = 'escuro' | 'contorno' | 'contornoClaro' | 'verde';
 
-const variantes: Record<VarianteBotao, string> = {
-  primary: styles.primario,
-  outline: styles.contorno,
-  ghost: styles.fantasma,
-};
-
-interface BotaoProps {
+interface BaseProps {
+  variante?: Variante;
+  seta?: boolean;
   children: ReactNode;
-  href?: string;
-  variant?: VarianteBotao;
   className?: string;
-  onClick?: () => void;
 }
 
-export function Botao({ children, href, variant = 'primary', className, onClick }: BotaoProps) {
-  const classes = cn(styles.botao, variantes[variant], className);
+type BotaoProps = BaseProps &
+  (
+    | ({ href: string } & AnchorHTMLAttributes<HTMLAnchorElement>)
+    | ({ href?: undefined } & ButtonHTMLAttributes<HTMLButtonElement>)
+  );
 
-  if (href) {
+export function Botao({ variante = 'escuro', seta = true, children, className, ...resto }: BotaoProps) {
+  const classe = cn(styles.botao, styles[variante], className);
+  const conteudo = (
+    <>
+      <span className={styles.rotulo}>{children}</span>
+      {seta && (
+        <span className={styles.seta} aria-hidden="true">
+          <span>→</span>
+          <span>→</span>
+        </span>
+      )}
+    </>
+  );
+
+  if ('href' in resto && resto.href !== undefined) {
+    const { href, ...link } = resto as AnchorHTMLAttributes<HTMLAnchorElement> & { href: string };
     return (
-      <motion.a
-        href={href}
-        className={classes}
-        whileHover={{ scale: 1.03 }}
-        whileTap={{ scale: 0.97 }}
-      >
-        {children}
-      </motion.a>
+      <a href={href} className={classe} {...link}>
+        {conteudo}
+      </a>
     );
   }
 
+  const botao = resto as ButtonHTMLAttributes<HTMLButtonElement>;
   return (
-    <motion.button
-      type="button"
-      className={classes}
-      onClick={onClick}
-      whileHover={{ scale: 1.03 }}
-      whileTap={{ scale: 0.97 }}
-    >
-      {children}
-    </motion.button>
+    <button type="button" className={classe} {...botao}>
+      {conteudo}
+    </button>
   );
 }

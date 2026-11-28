@@ -71,7 +71,7 @@ export function ModalCurriculo() {
             initial={{ opacity: 0, y: 30, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.98 }}
-            transition={{ duration: reduzirMovimento ? 0 : 0.22 }}
+            transition={{ duration: reduzirMovimento ? 0 : 0.22, ease: [0.23, 1, 0.32, 1] }}
             onClick={e => e.stopPropagation()}
             role="dialog"
             aria-modal="true"
