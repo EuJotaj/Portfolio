@@ -2,6 +2,8 @@
 
 Landing page em React inspirada no [landonorris.com](https://landonorris.com), com identidade visual e conteúdo do portfólio [eujotaj.github.io/Portfolio](https://eujotaj.github.io/Portfolio/).
 
+**Atuo como freelancer e estou aberto a novos projetos.** Entre em contato: [jjcalluete@gmail.com](mailto:jjcalluete@gmail.com)
+
 ## Stack
 
 - React 19 + TypeScript
@@ -13,7 +15,7 @@ Landing page em React inspirada no [landonorris.com](https://landonorris.com), c
 
 Dados reais de **Janildo Júnior (JOTA)**:
 
-- Projetos: Motion Studio, FinControl, SeaKalm, Sonorus, Mario Jump, ERP B2B PROFISSIONAL e Aventura das Letras (IMIP)
+- Projetos: ZJTech PDV (freelance), Motion Studio, FinControl, SeaKalm, Sonorus, Mario Jump, ERP B2B PROFISSIONAL e Aventura das Letras (IMIP)
 - Trajetória: Prefeitura da Cidade do Paulista, Ômega Comércio Exterior & Logística, Exército Brasileiro, UNINASSAU e formação AWS no Projeto Start / Rede Cidadã
 - Contato: jjcalluete@gmail.com
 - Links: [GitHub](https://github.com/EuJotaj) · [LinkedIn](https://www.linkedin.com/in/janildocfariasjunior/)

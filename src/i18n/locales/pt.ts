@@ -15,7 +15,7 @@ export const pt: Translations = {
     menu: 'Abrir menu',
     close: 'Fechar menu',
     language: 'Mudar idioma para inglês',
-    available: 'Disponível para projetos',
+    available: 'Aberto a freelances',
     nav: {
       home: 'Home',
       about: 'Sobre mim',
@@ -51,7 +51,7 @@ export const pt: Translations = {
     toPlace: 'qualquer tela',
     toCoords: '(Desktop · Tablet · Mobile)',
     whoLabel: 'Quem sou',
-    bio: 'Sou desenvolvedor front-end e curso Sistemas de Informação. Trabalho com JavaScript, React e Angular e também transito pelo back-end com Java, Spring Boot e Python. Já ajudei a evoluir um ERP B2B com mais de 40 módulos e hoje apoio tecnologia educacional na Prefeitura do Paulista.',
+    bio: 'Sou desenvolvedor front-end e curso Sistemas de Informação. Trabalho com JavaScript, React e Angular e também transito pelo back-end com Java, Spring Boot e Python. Já ajudei a evoluir um ERP B2B com mais de 40 módulos e hoje apoio tecnologia educacional na Prefeitura do Paulista. Também atuo como freelancer e estou aberto a novos projetos.',
     facts: [
       { label: 'Base', value: 'Paulista, PE' },
       { label: 'Foco', value: 'Front-End' },
@@ -195,7 +195,7 @@ export const pt: Translations = {
     downloadCv: 'Baixar CV',
     email: 'E-mail',
     base: 'Base',
-    marquee: 'Vamos conversar — Disponível para projetos — ',
+    marquee: 'Vamos conversar — Aberto a freelances — ',
   },
   footer: {
     script: 'Até a próxima,',
@@ -205,8 +205,8 @@ export const pt: Translations = {
     contact: 'Contato',
     social: 'Redes',
     status: 'Status',
-    available: 'Disponível para projetos',
-    role: 'Estagiário em Suporte MAKER',
+    available: 'Aberto a freelances',
+    role: 'Freelancer · Estagiário em Suporte MAKER',
     org: 'Prefeitura do Paulista',
     studying: 'Estudando AWS · Projeto Start',
     downloadCv: 'Baixar CV',
