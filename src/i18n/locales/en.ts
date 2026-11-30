@@ -15,7 +15,7 @@ export const en: Translations = {
     menu: 'Open menu',
     close: 'Close menu',
     language: 'Switch language to Portuguese',
-    available: 'Available for projects',
+    available: 'Open to freelance work',
     nav: {
       home: 'Home',
       about: 'About me',
@@ -51,7 +51,7 @@ export const en: Translations = {
     toPlace: 'any screen',
     toCoords: '(Desktop · Tablet · Mobile)',
     whoLabel: 'Who I am',
-    bio: "I'm a front-end developer studying Information Systems. I work with JavaScript, React and Angular and also move through the back end with Java, Spring Boot and Python. I helped evolve a B2B ERP with 40+ modules and today I support educational technology at Paulista City Hall.",
+    bio: "I'm a front-end developer studying Information Systems. I work with JavaScript, React and Angular and also move through the back end with Java, Spring Boot and Python. I helped evolve a B2B ERP with 40+ modules and today I support educational technology at Paulista City Hall. I also work as a freelancer and am open to new projects.",
     facts: [
       { label: 'Based in', value: 'Paulista, PE' },
       { label: 'Focus', value: 'Front-End' },
@@ -195,7 +195,7 @@ export const en: Translations = {
     downloadCv: 'Download CV',
     email: 'E-mail',
     base: 'Based in',
-    marquee: "Let's talk — Available for projects — ",
+    marquee: "Let's talk — Open to freelance work — ",
   },
   footer: {
     script: 'See you soon,',
@@ -205,8 +205,8 @@ export const en: Translations = {
     contact: 'Contact',
     social: 'Social',
     status: 'Status',
-    available: 'Available for projects',
-    role: 'MAKER Support Intern',
+    available: 'Open to freelance work',
+    role: 'Freelancer · MAKER Support Intern',
     org: 'Paulista City Hall',
     studying: 'Studying AWS · Projeto Start',
     downloadCv: 'Download CV',
