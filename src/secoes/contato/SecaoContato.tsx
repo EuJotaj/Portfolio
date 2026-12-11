@@ -2,7 +2,6 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { useIdioma } from '@/aplicativo/provedores/ProvedorIdioma';
 import { useModalCurriculo } from '@/aplicativo/provedores/ProvedorModalCurriculo';
 import { Botao } from '@/componentes/ui/Botao';
-import { FaixaVelocidade } from '@/componentes/ui/FaixaVelocidade';
 import {
   gatilhoNaTela,
   LinhasReveladas,
@@ -72,15 +71,6 @@ export function SecaoContato() {
         </ul>
         <p className={styles.coord}>{COORDENADAS}</p>
       </div>
-
-      <a href={MAILTO} className={styles.faixa}>
-        <span className="sr-only">{c.sendEmail}</span>
-        <FaixaVelocidade velocidade={55}>
-          <span className={styles.textoFaixa} aria-hidden="true">
-            {c.marquee}
-          </span>
-        </FaixaVelocidade>
-      </a>
     </section>
   );
 }
