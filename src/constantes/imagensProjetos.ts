@@ -11,6 +11,8 @@ export const IMAGENS_PROJETOS = {
     '02-biblioteca-de-movimento.png',
     '03-react-bits.png',
     '04-exportacao.png',
+    '05-redimensionar.png',
+    '06-efeito-de-cursor.png',
   ]),
   fincontrol: imagensDoProjeto('fincontrol', [
     '01-capa.webp',

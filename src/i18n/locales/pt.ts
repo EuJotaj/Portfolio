@@ -121,13 +121,13 @@ export const pt: Translations = {
           ['Tipo', 'Editor visual de sites'],
           ['Stack', 'React · TypeScript · Vite'],
           ['Animação', 'Web Animations API'],
-          ['Recursos', 'Camadas · Timeline · Exportação'],
+          ['Recursos', 'Camadas · Timeline · React Bits · Figma'],
           ['Ano', '2026'],
         ],
         summary: [
           'Um editor visual de sites com camadas, timeline',
-          'de animação, componentes do React Bits e',
-          'exportação do projeto pronto para publicar.',
+          'de animação, 223 componentes do React Bits e',
+          'exportação para o Figma ou como site pronto.',
         ],
       },
       fincontrol: {
