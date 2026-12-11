@@ -1,5 +1,6 @@
 .secao {
   padding-top: clamp(60px, 6.25vw, 120px);
+  padding-bottom: clamp(56px, 5vw, 96px);
 }
 
 .conteudo {
@@ -87,22 +88,6 @@ a.infoValor {
   margin-top: -16px;
   font-size: 14px;
   color: var(--cor-suave);
-}
-
-.faixa {
-  display: block;
-  margin-top: 70px;
-  padding: 13px 0;
-  background: var(--cor-verde);
-  color: var(--cor-tinta);
-}
-
-.textoFaixa {
-  font-size: 16px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  white-space: nowrap;
 }
 
 @media (max-width: 900px) {
