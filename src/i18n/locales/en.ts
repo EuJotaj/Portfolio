@@ -121,13 +121,13 @@ export const en: Translations = {
           ['Type', 'Visual website editor'],
           ['Stack', 'React · TypeScript · Vite'],
           ['Animation', 'Web Animations API'],
-          ['Features', 'Layers · Timeline · Export'],
+          ['Features', 'Layers · Timeline · React Bits · Figma'],
           ['Year', '2026'],
         ],
         summary: [
           'A visual website editor with layers, an animation',
-          'timeline, React Bits components and export',
-          'of a project ready to publish.',
+          'timeline, 223 React Bits components and export',
+          'to Figma or as a ready-to-publish site.',
         ],
       },
       fincontrol: {

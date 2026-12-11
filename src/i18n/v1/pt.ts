@@ -189,9 +189,9 @@ export const pt: Translations = {
     motionstudio: {
       title: 'Motion Studio',
       description:
-        'Editor visual para criar sites e animações no navegador, pensado para simplificar a passagem do design à implementação. Organizei a experiência em páginas, seções e camadas editáveis, com biblioteca de movimentos, linha do tempo de keyframes, sincronização de animações e catálogo de componentes React Bits. O projeto permite visualizar e testar o movimento durante a criação e exportar tanto o documento editável quanto um site completo em ZIP, além de capturas estáticas em diversos formatos.',
+        'Editor visual para criar sites e animações no navegador, pensado para simplificar a passagem do design à implementação. Organizei a experiência em páginas, seções e camadas editáveis, com biblioteca de movimentos, linha do tempo de keyframes, sincronização de animações e catálogo de componentes React Bits. O projeto permite visualizar e testar o movimento durante a criação e exportar tanto o documento editável quanto um site completo em ZIP, além de capturas estáticas em diversos formatos. Nas versões mais recentes, os 223 componentes do React Bits viraram elementos reais do canvas (camada, fundo de seção ou efeito de cursor), as alças de redimensionar funcionam em qualquer elemento e um plugin próprio leva o projeto para o Figma como camadas editáveis.',
       shortDescription:
-        'Editor visual de sites com camadas, timeline de animação, React Bits e exportação do projeto.',
+        'Editor visual de sites com camadas, timeline de animação, React Bits e exportação para o Figma.',
     },
     fincontrol: {
       title: 'FinControl',

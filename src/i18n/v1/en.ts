@@ -183,9 +183,9 @@ export const en: Translations = {
     motionstudio: {
       title: 'Motion Studio',
       description:
-        'A browser-based visual editor for creating websites and animations, designed to make the path from design to implementation simpler. I structured the experience around editable pages, sections and layers, with a motion preset library, keyframe timeline, synchronized animations and a React Bits component catalog. The project lets creators preview motion as they work and export both an editable project document and a complete website as a ZIP, along with static captures in several formats.',
+        'A browser-based visual editor for creating websites and animations, designed to make the path from design to implementation simpler. I structured the experience around editable pages, sections and layers, with a motion preset library, keyframe timeline, synchronized animations and a React Bits component catalog. The project lets creators preview motion as they work and export both an editable project document and a complete website as a ZIP, along with static captures in several formats. In recent versions, all 223 React Bits components became real canvas elements (a layer, a section background or a cursor effect), resize handles work on every element, and a custom plugin brings the project into Figma as editable layers.',
       shortDescription:
-        'Visual site editor with layers, an animation timeline, React Bits and project export.',
+        'Visual site editor with layers, an animation timeline, React Bits and Figma export.',
     },
     fincontrol: {
       title: 'FinControl',
