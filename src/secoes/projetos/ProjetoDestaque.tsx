@@ -2,7 +2,6 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { useIdioma } from '@/aplicativo/provedores/ProvedorIdioma';
 import { useModalProjeto } from '@/aplicativo/provedores/ProvedorModalProjeto';
 import { Botao } from '@/componentes/ui/Botao';
-import { FaixaVelocidade } from '@/componentes/ui/FaixaVelocidade';
 import { gatilhoNaTela, LinhasReveladas, Revelar, Rotulo, variantesEscrita } from '@/componentes/ui/Tipografia';
 import type { GalleryItem } from '@/tipos';
 import styles from './SecaoProjetos.module.css';
@@ -11,10 +10,10 @@ import styles from './SecaoProjetos.module.css';
 interface Props {
   projeto: GalleryItem;
   indice: number;
-  cor: string;
+  total: number;
 }
 
-export function ProjetoDestaque({ projeto, indice, cor }: Props) {
+export function ProjetoDestaque({ projeto, indice, total }: Props) {
   const { t } = useIdioma();
   const { abrirProjeto } = useModalProjeto();
   const reduzir = useReducedMotion();
@@ -25,6 +24,28 @@ export function ProjetoDestaque({ projeto, indice, cor }: Props) {
 
   return (
     <article className={styles.projeto} aria-labelledby={`projeto-${projeto.id}`}>
+      {indice > 0 && (
+        <motion.div
+          className={styles.divisor}
+          aria-hidden="true"
+          initial="oculto"
+          whileInView="visivel"
+          viewport={{ once: true, margin: '0px 0px -15% 0px' }}
+        >
+          <motion.span
+            className={styles.divisorLinha}
+            variants={{ oculto: { scaleX: reduzir ? 1 : 0 }, visivel: { scaleX: 1 } }}
+            transition={{ duration: 1.1, ease: [0.23, 1, 0.32, 1] }}
+          />
+          <motion.span
+            className={styles.divisorContador}
+            variants={{ oculto: { opacity: reduzir ? 1 : 0, y: reduzir ? 0 : 8 }, visivel: { opacity: 1, y: 0 } }}
+            transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1], delay: reduzir ? 0 : 0.25 }}
+          >
+            {String(indice + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+          </motion.span>
+        </motion.div>
+      )}
       <div className={styles.grade}>
         {/* Observa a coluna (sem clip-path), não o número recortado. */}
         <motion.div className={styles.colunaNumero} {...gatilhoNaTela('0px 0px -10% 0px')}>
@@ -98,17 +119,6 @@ export function ProjetoDestaque({ projeto, indice, cor }: Props) {
           </Revelar>
         ))}
       </ul>
-
-      <button type="button" className={styles.faixaProjeto} style={{ backgroundColor: cor }} onClick={abrir}>
-        <span className="sr-only">
-          {textos.viewProject}: {projeto.title}
-        </span>
-        <FaixaVelocidade velocidade={50} inverter={indice % 2 === 1}>
-          <span className={styles.textoFaixa} aria-hidden="true">
-            {textos.marqueeView} — {projeto.title} — {textos.marqueeTalk} —&nbsp;
-          </span>
-        </FaixaVelocidade>
-      </button>
     </article>
   );
 }

@@ -10,8 +10,6 @@ export const SOCIAL_LINKS: SocialLink[] = [
 export const PROJETOS_DESTAQUE = ['zjtechpdv', 'motionstudio', 'fincontrol', 'omsys'] as const;
 export const PROJETOS_EXTRAS = ['seakalm', 'sonorus', 'mario', 'imip'] as const;
 
-export const CORES_FAIXA_PROJETO = ['#4ADE2E', '#FF2E7E', '#FFD60A'] as const;
-
 /** Ordem cronológica dos cards da trajetória (ids de i18n.experience). */
 export const ORDEM_TRAJETORIA = [
   { id: 'exp2', ano: '2024', status: 'completed' },
