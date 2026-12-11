@@ -1,6 +1,6 @@
 import { useIdioma } from '@/aplicativo/provedores/ProvedorIdioma';
 import { LinhasReveladas, Rotulo, TituloScript } from '@/componentes/ui/Tipografia';
-import { CORES_FAIXA_PROJETO, PROJETOS_DESTAQUE, PROJETOS_EXTRAS } from '@/constantes/conteudo';
+import { PROJETOS_DESTAQUE, PROJETOS_EXTRAS } from '@/constantes/conteudo';
 import { ProjetoDestaque } from './ProjetoDestaque';
 import { MaisProjetos } from './MaisProjetos';
 import styles from './SecaoProjetos.module.css';
@@ -29,7 +29,7 @@ export function SecaoProjetos() {
           key={projeto.id}
           projeto={projeto}
           indice={i}
-          cor={CORES_FAIXA_PROJETO[i % CORES_FAIXA_PROJETO.length]}
+          total={destaques.length}
         />
       ))}
 
