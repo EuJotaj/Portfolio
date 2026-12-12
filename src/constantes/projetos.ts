@@ -8,6 +8,8 @@ export interface ProjectBase {
   category: GalleryItem['category'];
   images: string[];
   video?: string;
+  /** Rótulo e legenda de cada vídeo ficam na tradução, na mesma ordem. */
+  videos?: { src: string; capa: string }[];
   year: string;
   tags: string[];
   github?: string;
@@ -18,6 +20,10 @@ export interface ProjectBase {
   stackIndex: number;
   /** Selo "Em produção" (projeto ainda em validação). */
   emProducao?: boolean;
+  /** Selo "Pré-lançamento" (versão de teste). */
+  preLancamento?: boolean;
+  /** Ids das versões do mesmo projeto, incluindo esta. */
+  versoes?: string[];
   photoStack: {
     rotation: number;
     offsetX: number;
@@ -26,31 +32,43 @@ export interface ProjectBase {
   };
 }
 
+/** Um só projeto em destaque, com duas versões para alternar. */
+const VERSOES_ZJTECH = ['zjtechpdv-web', 'zjtechpdv-nativo'];
+
 export const PROJECTS: ProjectBase[] = [
   {
-    id: 'zjtechpdv',
+    id: 'zjtechpdv-web',
     category: 'freelance',
     emProducao: true,
-    images: [...IMAGENS_PROJETOS.zjtechpdv],
-    video: '/assets/projetos/zjtechpdv/demonstracao.webm',
-    year: '2026',
-    tags: [
-      'TypeScript',
-      'React',
-      'Node.js',
-      'Express',
-      'SQLite',
-      'Tailwind CSS',
-      'Vite',
-      'GitHub Actions',
-      'Inno Setup',
-      'NFC-e',
-      'PDV',
+    images: [...IMAGENS_PROJETOS.zjtechpdvWeb],
+    videos: [
+      { src: '/assets/projetos/zjtechpdv-web/caixa.mp4', capa: '/assets/projetos/zjtechpdv-web/caixa-capa.webp' },
+      { src: '/assets/projetos/zjtechpdv-web/gestao.mp4', capa: '/assets/projetos/zjtechpdv-web/gestao-capa.webp' },
     ],
+    year: '2026',
+    tags: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS 4', 'Node.js', 'Express', 'SQLite'],
     githubPrivate: true,
+    versoes: VERSOES_ZJTECH,
     maskShape: 'diamond',
     stackIndex: 7,
     photoStack: { rotation: 3, offsetX: 10, offsetY: 30, zIndex: 7 },
+  },
+  {
+    id: 'zjtechpdv-nativo',
+    category: 'freelance',
+    preLancamento: true,
+    images: [...IMAGENS_PROJETOS.zjtechpdvNativo],
+    videos: [
+      { src: '/assets/projetos/zjtechpdv-nativo/caixa.mp4', capa: '/assets/projetos/zjtechpdv-nativo/caixa-capa.webp' },
+      { src: '/assets/projetos/zjtechpdv-nativo/gestao.mp4', capa: '/assets/projetos/zjtechpdv-nativo/gestao-capa.webp' },
+    ],
+    year: '2026',
+    tags: ['C#', '.NET 10', 'WPF', 'Node.js', 'Express', 'SQLite', 'ESC/POS', 'Inno Setup'],
+    githubPrivate: true,
+    versoes: VERSOES_ZJTECH,
+    maskShape: 'diamond',
+    stackIndex: 8,
+    photoStack: { rotation: 3, offsetX: 10, offsetY: 30, zIndex: 8 },
   },
   {
     id: 'motionstudio',
@@ -145,6 +163,11 @@ export function getLocalizedProject(base: ProjectBase, t: Translations): Gallery
     category: base.category,
     images: base.images,
     video: base.video,
+    videos: base.videos?.map((video, i) => ({
+      ...video,
+      rotulo: copy.videos?.[i]?.rotulo ?? `${i + 1}`,
+      legenda: copy.videos?.[i]?.legenda ?? '',
+    })),
     image,
     hoverImage,
     year: base.year,
@@ -155,10 +178,13 @@ export function getLocalizedProject(base: ProjectBase, t: Translations): Gallery
     playableUrl: base.playableUrl,
     maskShape: base.maskShape,
     emProducao: base.emProducao,
+    preLancamento: base.preLancamento,
+    versoes: base.versoes,
     title: copy.title,
     description: copy.description,
     shortDescription: copy.shortDescription,
     aviso: copy.aviso,
+    avisoRotulo: copy.avisoRotulo,
   };
 }
 

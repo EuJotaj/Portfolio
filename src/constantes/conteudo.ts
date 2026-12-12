@@ -7,7 +7,7 @@ export const SOCIAL_LINKS: SocialLink[] = [
 ];
 
 /** Projetos em destaque (com apresentação completa) — o resto vai para o collapse. */
-export const PROJETOS_DESTAQUE = ['zjtechpdv', 'motionstudio', 'fincontrol', 'omsys'] as const;
+export const PROJETOS_DESTAQUE = ['zjtechpdv-web', 'motionstudio', 'fincontrol', 'omsys'] as const;
 export const PROJETOS_EXTRAS = ['seakalm', 'sonorus', 'mario', 'imip'] as const;
 
 /** Ordem cronológica dos cards da trajetória (ids de i18n.experience). */

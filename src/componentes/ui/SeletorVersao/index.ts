@@ -1,0 +1,1 @@
+export { SeletorVersao } from './SeletorVersao';

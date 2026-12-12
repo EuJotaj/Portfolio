@@ -5,6 +5,8 @@ import { bloquearScrollCorpo, desbloquearScrollCorpo } from '@/biblioteca/bloque
 interface ContextoModalProjeto {
   abrirProjeto: (id: string) => void;
   fecharProjeto: () => void;
+  /** Troca o projeto com o painel já aberto (não mexe no bloqueio de scroll). */
+  trocarProjeto: (id: string) => void;
   idProjetoAtivo: string | null;
 }
 
@@ -24,7 +26,7 @@ export function ProvedorModalProjeto({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <ContextoModalProjeto.Provider value={{ abrirProjeto, fecharProjeto, idProjetoAtivo }}>
+    <ContextoModalProjeto.Provider value={{ abrirProjeto, fecharProjeto, trocarProjeto: setIdProjetoAtivo, idProjetoAtivo }}>
       {children}
       <ModalProjeto />
     </ContextoModalProjeto.Provider>

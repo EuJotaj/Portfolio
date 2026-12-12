@@ -95,6 +95,8 @@ export const pt: Translations = {
     marqueeView: 'Ver projeto',
     marqueeTalk: 'Vamos conversar',
     inProduction: 'Em produção',
+    preRelease: 'Pré-lançamento',
+    version: 'Versão do projeto',
     categories: {
       profissionais: 'Profissional',
       freelance: 'Freelance',
@@ -102,19 +104,43 @@ export const pt: Translations = {
       estudos: 'Estudo',
     },
     featured: {
-      zjtechpdv: {
+      'zjtechpdv-web': {
         rows: [
-          ['Tipo', 'PDV local full stack + instalador Windows'],
-          ['Stack', 'TypeScript · React · Node.js · SQLite'],
-          ['Porte', '~15 mil linhas · 44 rotas · 17 tabelas'],
-          ['Qualidade', 'v1.1.0 · 32 testes automatizados'],
-          ['Situação', 'Em produção · NFC-e em validação'],
+          ['Tipo', 'PDV no navegador, servidor no PC da loja'],
+          ['Stack', 'React 19 · TypeScript · Node.js · SQLite'],
+          ['Uso', 'Um aplicativo para operador e gerente'],
+          ['Versão', '1.1.0 · 32 testes automatizados'],
+          ['Fiscal', 'NFC-e só em modo demonstração'],
         ],
         summary: [
-          'Ponto de venda para conveniências que roda',
-          'num único PC: caixa, estoque, turnos, relatórios,',
-          'impressão térmica, backups e NFC-e em demonstração.',
+          'PDV web local com vendas, estoque, caixa',
+          'e relatórios em uma única interface, simples',
+          'e completa para a loja pequena.',
         ],
+        captions: ['Venda por leitor ou busca', 'Relatórios do período', 'Estoque com histórico'],
+        overview: {
+          title: 'Um ponto de venda, duas arquiteturas',
+          text: 'Sistema de ponto de venda para lojas de conveniência, criado em duas versões: uma web, que reúne tudo no navegador, e uma nativa para Windows, com aplicativos separados para o caixa e para a gestão.',
+        },
+      },
+      'zjtechpdv-nativo': {
+        rows: [
+          ['Tipo', 'Dois aplicativos Windows: Caixa e Gestão'],
+          ['Stack', 'C# · .NET 10 · WPF · Node.js · SQLite'],
+          ['Uso', 'Caixa pelo teclado, visual de cada loja'],
+          ['Versão', '2.0.3 · evolução do PDV web'],
+          ['Situação', 'Em teste, sem equipamento real ainda'],
+        ],
+        summary: [
+          'PDV nativo para Windows com aplicativos',
+          'de Caixa e Gestão, operação por teclado',
+          'e visual personalizado para cada loja.',
+        ],
+        captions: ['Caixa: total e atalhos à vista', 'Gestão: painel do dia', 'O mesmo Caixa com a cara de outra loja'],
+        overview: {
+          title: 'Um ponto de venda, duas arquiteturas',
+          text: 'Sistema de ponto de venda para lojas de conveniência, criado em duas versões: uma web, que reúne tudo no navegador, e uma nativa para Windows, com aplicativos separados para o caixa e para a gestão.',
+        },
       },
       motionstudio: {
         rows: [

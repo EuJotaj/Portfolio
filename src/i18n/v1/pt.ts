@@ -219,12 +219,35 @@ export const pt: Translations = {
         'Projeto acadêmico inspirado no jogo offline do navegador, recriado com Mario para praticar lógica de colisão e animações.',
       shortDescription: 'Jogo estilo dinossauro do Chrome com o personagem Mario.',
     },
-    zjtechpdv: {
-      title: 'ZJTECH PDV',
+    'zjtechpdv-web': {
+      title: 'ZJTech PDV',
+      versao: 'Web',
       description:
-        'Sistema full stack de ponto de venda para lojas de conveniência que opera em um único computador Windows, sem depender da internet para vender. Cobre frente de caixa com leitor de código de barras e atalhos de teclado, pagamento em várias formas na mesma venda, estoque com lotes, validade e inventário, abertura e fechamento de turno com sangrias e suprimentos, relatórios com exportação em CSV, perfis de gerente e operador com trilha de auditoria, impressão térmica em 58 e 80 mm e backups automáticos. Inclui uma camada de emissão de NFC-e com DANFE em modo demonstração e adaptador para a API Brasil NFe, em fase de validação. As decisões principais protegem o dinheiro e o histórico da loja quando algo falha: a venda é gravada antes da nota (máquina de 14 estados), valores são inteiros em centavos, cliques repetidos não duplicam vendas e cada atualização migra o banco em transação após um backup. Como autor principal, desenvolvi o sistema com React, TypeScript, Express e SQLite; a versão 1.1.0 passou por 32 testes automatizados e é distribuída como instalador gerado por GitHub Actions.',
+        'PDV que roda no computador da loja e abre no navegador. Operador e gerente usam a mesma interface, com acesso conforme o perfil. Cobre a venda por código de barras, o estoque, os turnos de caixa, os relatórios e o backup, com os dados guardados localmente.',
       shortDescription:
-        'PDV para conveniências em React e Node.js, com estoque, caixa por turno, impressão térmica, backups e instalador Windows.',
+        'PDV web local com vendas, estoque, caixa e relatórios em uma única interface. React, TypeScript, Node.js e SQLite.',
+      avisoRotulo: 'Sobre a demonstração:',
+      aviso:
+        'Os dados são fictícios. A NFC-e aparece em modo demonstração, sem valor fiscal. Pix e cartão são apenas registrados, sem integração com banco ou maquininha.',
+      videos: [
+        { rotulo: 'Caixa', legenda: 'Venda completa no navegador, do código de barras ao cupom.' },
+        { rotulo: 'Gestão', legenda: 'Produtos, estoque, caixa e relatórios na mesma interface.' },
+      ],
+    },
+    'zjtechpdv-nativo': {
+      title: 'ZJTech PDV',
+      versao: 'Nativo',
+      description:
+        'Evolução do PDV web em dois aplicativos Windows. O Caixa foi desenhado para vender pelo teclado, com atalhos à vista e o total em destaque. O Gestão reúne produtos, estoque, compras, relatórios e permissões. Cada loja define logo, cor, tema e letra, e os dois aplicativos seguem essa identidade.',
+      shortDescription:
+        'PDV nativo para Windows com aplicativos de Caixa e Gestão, operação por teclado e visual personalizado para cada loja. C#, .NET 10, WPF e SQLite.',
+      avisoRotulo: 'Versão de teste:',
+      aviso:
+        'Pré-lançamento. Impressora, gaveta, leitor e balança ainda não foram testados com equipamento real. Os dados são fictícios, a NFC-e aparece em modo demonstração, sem valor fiscal, e Pix e cartão são apenas registrados.',
+      videos: [
+        { rotulo: 'Caixa', legenda: 'Uma venda inteira pelo teclado, com o troco em destaque.' },
+        { rotulo: 'Gestão', legenda: 'Painel, análises e a aparência da loja mudando na hora.' },
+      ],
     },
     omsys: {
       title: 'ERP B2B PROFISSIONAL',

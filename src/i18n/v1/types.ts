@@ -5,6 +5,11 @@ export interface ProjectTranslation {
   description: string;
   shortDescription: string;
   aviso?: string;
+  /** Substitui o rótulo padrão ("Aviso de segurança:"). */
+  avisoRotulo?: string;
+  /** Nome curto da versão no seletor. */
+  versao?: string;
+  videos?: { rotulo: string; legenda: string }[];
 }
 
 export interface ExperienceTranslation {

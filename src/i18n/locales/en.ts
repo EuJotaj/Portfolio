@@ -95,6 +95,8 @@ export const en: Translations = {
     marqueeView: 'View project',
     marqueeTalk: "Let's talk",
     inProduction: 'In production',
+    preRelease: 'Pre-release',
+    version: 'Project version',
     categories: {
       profissionais: 'Professional',
       freelance: 'Freelance',
@@ -102,19 +104,43 @@ export const en: Translations = {
       estudos: 'Study',
     },
     featured: {
-      zjtechpdv: {
+      'zjtechpdv-web': {
         rows: [
-          ['Type', 'Local full-stack POS + Windows installer'],
-          ['Stack', 'TypeScript · React · Node.js · SQLite'],
-          ['Size', '~15k lines · 44 routes · 17 tables'],
-          ['Quality', 'v1.1.0 · 32 automated tests'],
-          ['Status', 'In production · NFC-e under validation'],
+          ['Type', 'Browser POS, server on the store PC'],
+          ['Stack', 'React 19 · TypeScript · Node.js · SQLite'],
+          ['Use', 'One app for operator and manager'],
+          ['Version', '1.1.0 · 32 automated tests'],
+          ['Fiscal', 'NFC-e in demo mode only'],
         ],
         summary: [
-          'Point of sale for convenience stores running',
-          'on a single PC: checkout, stock, shifts, reports,',
-          'thermal printing, backups and demo NFC-e.',
+          'Local web POS with sales, stock, cash shifts',
+          'and reports in a single interface, simple',
+          'and complete for a small store.',
         ],
+        captions: ['Selling by scanner or search', 'Reports for the period', 'Stock with history'],
+        overview: {
+          title: 'One point of sale, two architectures',
+          text: 'A point-of-sale system for convenience stores, built in two versions: a web one that brings everything together in the browser, and a native Windows one with separate apps for checkout and management.',
+        },
+      },
+      'zjtechpdv-nativo': {
+        rows: [
+          ['Type', 'Two Windows apps: Checkout and Management'],
+          ['Stack', 'C# · .NET 10 · WPF · Node.js · SQLite'],
+          ['Use', 'Keyboard checkout, each store’s own look'],
+          ['Version', '2.0.3 · evolved from the web POS'],
+          ['Status', 'In testing, no real hardware yet'],
+        ],
+        summary: [
+          'Native Windows POS with Checkout and',
+          'Management apps, keyboard operation',
+          'and a custom look for each store.',
+        ],
+        captions: ['Checkout: total and shortcuts in view', 'Management: today’s dashboard', 'The same Checkout, another store’s look'],
+        overview: {
+          title: 'One point of sale, two architectures',
+          text: 'A point-of-sale system for convenience stores, built in two versions: a web one that brings everything together in the browser, and a native Windows one with separate apps for checkout and management.',
+        },
       },
       motionstudio: {
         rows: [
