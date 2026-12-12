@@ -212,12 +212,35 @@ export const en: Translations = {
         'Academic project inspired by the browser offline game, rebuilt with Mario to practice collision logic and animations.',
       shortDescription: 'Chrome dino-style game featuring Mario.',
     },
-    zjtechpdv: {
-      title: 'ZJTECH PDV',
+    'zjtechpdv-web': {
+      title: 'ZJTech PDV',
+      versao: 'Web',
       description:
-        'Full-stack point-of-sale system for convenience stores that runs on a single Windows computer, with no internet needed to sell. It covers checkout with barcode scanner and keyboard shortcuts, split payments in a single sale, stock with batches, expiry dates and inventory, shift opening and closing with cash drops and top-ups, reports with CSV export, manager and operator profiles with an audit trail, 58 and 80 mm thermal printing and automatic backups. It includes an NFC-e issuing layer with DANFE in demo mode and an adapter for the Brasil NFe API, currently under validation. The key decisions protect the store\'s money and history when something fails: the sale is saved before the invoice (a 14-state machine), amounts are integer cents, repeated clicks never duplicate sales and every update migrates the database in a transaction after a backup. As lead author, I built it with React, TypeScript, Express and SQLite; version 1.1.0 passed 32 automated tests and ships as an installer built by GitHub Actions.',
+        'A POS that runs on the store computer and opens in the browser. Operator and manager share the same interface, with access based on their profile. It covers barcode sales, stock, cash shifts, reports and backup, with data stored locally.',
       shortDescription:
-        'POS for convenience stores in React and Node.js, with stock, shift cash control, thermal printing, backups and a Windows installer.',
+        'Local web POS with sales, stock, cash shifts and reports in a single interface. React, TypeScript, Node.js and SQLite.',
+      avisoRotulo: 'About the demo:',
+      aviso:
+        'All data is fictitious. NFC-e (Brazilian fiscal receipt) runs in demo mode, with no fiscal value. Pix and card payments are only recorded, with no bank or card terminal integration.',
+      videos: [
+        { rotulo: 'Checkout', legenda: 'A full sale in the browser, from barcode to receipt.' },
+        { rotulo: 'Management', legenda: 'Products, stock, cash and reports in the same interface.' },
+      ],
+    },
+    'zjtechpdv-nativo': {
+      title: 'ZJTech PDV',
+      versao: 'Native',
+      description:
+        'The web POS evolved into two Windows apps. Checkout was designed for selling from the keyboard, with visible shortcuts and the total in focus. Management brings together products, stock, purchasing, reports and permissions. Each store sets its logo, color, theme and typeface, and both apps follow that identity.',
+      shortDescription:
+        'Native Windows POS with Checkout and Management apps, keyboard operation and a custom look for each store. C#, .NET 10, WPF and SQLite.',
+      avisoRotulo: 'Test version:',
+      aviso:
+        'Pre-release. Printer, cash drawer, scanner and scale have not been tested with real hardware yet. All data is fictitious, NFC-e (Brazilian fiscal receipt) runs in demo mode with no fiscal value, and Pix and card payments are only recorded.',
+      videos: [
+        { rotulo: 'Checkout', legenda: 'An entire sale from the keyboard, with the change in focus.' },
+        { rotulo: 'Management', legenda: 'Dashboard, analytics and the store look changing instantly.' },
+      ],
     },
     omsys: {
       title: 'ERP B2B PROFISSIONAL',

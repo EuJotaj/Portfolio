@@ -9,11 +9,12 @@ import {
   type PanInfo,
 } from 'framer-motion';
 import { CarrosselImagens } from '@/componentes/ui/CarrosselImagens';
+import { SeletorVersao } from '@/componentes/ui/SeletorVersao';
 import { useModalProjeto } from '@/aplicativo/provedores/ProvedorModalProjeto';
 import { useIdioma } from '@/aplicativo/provedores/ProvedorIdioma';
 import { getProjectById } from '@/constantes/projetos';
 import { cn } from '@/biblioteca/cn';
-import type { GalleryItem } from '@/tipos';
+import type { GalleryItem, VideoProjeto } from '@/tipos';
 import type { Translations } from '@/i18n';
 import styles from './ModalProjeto.module.css';
 
@@ -29,52 +30,67 @@ const SELETOR_FOCAVEL =
   'a[href], button:not([disabled]), video[controls], [tabindex]:not([tabindex="-1"]), input, select, textarea';
 
 function MidiaProjeto({ project, labels }: { project: GalleryItem; labels: Translations['modal'] }) {
-  const [exibirVideo, setExibirVideo] = useState(Boolean(project.video));
+  const videos: VideoProjeto[] =
+    project.videos ??
+    (project.video ? [{ src: project.video, capa: project.image, rotulo: labels.viewVideo, legenda: '' }] : []);
+  // Índice do vídeo aberto; igual a videos.length, mostra as imagens.
+  const [aba, setAba] = useState(0);
+  const video = videos[aba];
+  const temLegenda = videos.some(v => v.legenda);
+  // Com vários vídeos o seletor fica acima da mídia, para não cobrir a tela.
+  const variosVideos = videos.length > 1;
+
+  const seletor = videos.length > 0 && (
+    <div className={cn(styles.seletorMidia, variosVideos && styles.seletorFora)} role="group" aria-label={project.title}>
+      {[...videos.map(v => v.rotulo), labels.viewImages].map((rotulo, i) => (
+        <button
+          key={rotulo}
+          type="button"
+          className={cn(styles.opcaoMidia, aba === i && styles.opcaoMidiaAtiva)}
+          onClick={() => setAba(i)}
+          aria-pressed={aba === i}
+        >
+          {rotulo}
+        </button>
+      ))}
+    </div>
+  );
 
   return (
-    <div className={styles.midia}>
-      {project.video && (
-        <div className={styles.seletorMidia} role="group" aria-label={project.title}>
-          <button
-            type="button"
-            className={cn(styles.opcaoMidia, exibirVideo && styles.opcaoMidiaAtiva)}
-            onClick={() => setExibirVideo(true)}
-            aria-pressed={exibirVideo}
-          >
-            {labels.viewVideo}
-          </button>
-          <button
-            type="button"
-            className={cn(styles.opcaoMidia, !exibirVideo && styles.opcaoMidiaAtiva)}
-            onClick={() => setExibirVideo(false)}
-            aria-pressed={!exibirVideo}
-          >
-            {labels.viewImages}
-          </button>
-        </div>
-      )}
-      {exibirVideo && project.video ? (
-        <video
-          className={styles.video}
-          src={project.video}
-          poster={project.image}
-          controls
-          playsInline
-          preload="metadata"
-          aria-label={`${labels.videoLabel}: ${project.title}`}
-        />
-      ) : (
-        <CarrosselImagens
-          images={project.images}
-          alt={project.title}
-          resetKey={project.id}
-          className={styles.carrossel}
-          labels={{
-            prev: labels.carouselPrev,
-            next: labels.carouselNext,
-            slideOf: labels.slideOf,
-          }}
-        />
+    <div>
+      {variosVideos && seletor}
+      <div className={styles.midia}>
+        {!variosVideos && seletor}
+        {video ? (
+          <video
+            key={video.src}
+            className={styles.video}
+            src={video.src}
+            poster={video.capa}
+            controls
+            playsInline
+            preload="metadata"
+            aria-label={`${labels.videoLabel}: ${project.title}${video.legenda && ` — ${video.legenda}`}`}
+          />
+        ) : (
+          <CarrosselImagens
+            images={project.images}
+            alt={project.title}
+            resetKey={project.id}
+            className={styles.carrossel}
+            ajustarImagem={Boolean(project.videos)}
+            labels={{
+              prev: labels.carouselPrev,
+              next: labels.carouselNext,
+              slideOf: labels.slideOf,
+            }}
+          />
+        )}
+      </div>
+      {temLegenda && (
+        <p className={styles.legendaMidia} aria-live="polite">
+          {video?.legenda}
+        </p>
       )}
     </div>
   );
@@ -86,7 +102,7 @@ function MidiaProjeto({ project, labels }: { project: GalleryItem; labels: Trans
  * foco fica preso no painel e volta ao elemento de origem ao fechar.
  */
 export function ModalProjeto() {
-  const { idProjetoAtivo, fecharProjeto } = useModalProjeto();
+  const { idProjetoAtivo, fecharProjeto, trocarProjeto } = useModalProjeto();
   const { t } = useIdioma();
   const reduzir = useReducedMotion();
   const project = idProjetoAtivo ? getProjectById(idProjetoAtivo, t) : null;
@@ -227,18 +243,23 @@ export function ModalProjeto() {
               <span className={styles.tituloTopo} aria-hidden="true">
                 {project.title}
               </span>
-              <button
-                ref={botaoFecharRef}
-                type="button"
-                className={styles.botaoFechar}
-                onClick={fecharProjeto}
-                aria-label={t.modal.close}
-              >
-                <span aria-hidden="true">×</span>
-              </button>
+              <div className={styles.acoesTopo}>
+                {project.versoes && (
+                  <SeletorVersao versoes={project.versoes} ativa={project.id} aoEscolher={trocarProjeto} />
+                )}
+                <button
+                  ref={botaoFecharRef}
+                  type="button"
+                  className={styles.botaoFechar}
+                  onClick={fecharProjeto}
+                  aria-label={t.modal.close}
+                >
+                  <span aria-hidden="true">×</span>
+                </button>
+              </div>
             </div>
 
-            <div className={cn(styles.corpo, 'rolagem-interna')} data-rolagem-nativa>
+            <div key={project.id} className={cn(styles.corpo, 'rolagem-interna')} data-rolagem-nativa>
               <motion.div
                 className={styles.conteudo}
                 initial="oculto"
@@ -258,6 +279,9 @@ export function ModalProjeto() {
                       •
                     </span>
                     <span>{project.year}</span>
+                    {project.preLancamento && (
+                      <span className={styles.seloProducao}>{t.projectsSection.preRelease}</span>
+                    )}
                     {project.emProducao && (
                       <span className={styles.seloProducao}>{t.projectsSection.inProduction}</span>
                     )}
@@ -287,7 +311,7 @@ export function ModalProjeto() {
                     <p className={styles.descricao}>{project.description}</p>
                     {project.aviso && (
                       <p className={styles.aviso} role="note">
-                        <span className={styles.avisoRotulo}>{t.modal.securityNote}</span>
+                        <span className={styles.avisoRotulo}>{project.avisoRotulo ?? t.modal.securityNote}</span>
                         {project.aviso}
                       </p>
                     )}

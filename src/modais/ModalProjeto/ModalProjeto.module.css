@@ -91,6 +91,12 @@
   color: var(--cor-suave);
 }
 
+.acoesTopo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .botaoFechar {
   display: grid;
   place-items: center;
@@ -153,6 +159,12 @@
   backdrop-filter: blur(8px);
 }
 
+.seletorFora {
+  position: static;
+  margin-bottom: 14px;
+  background: var(--cor-escuro);
+}
+
 .opcaoMidia {
   padding: 8px 16px;
   border-radius: 999px;
@@ -176,6 +188,14 @@
   height: 100%;
   object-fit: contain;
   background: var(--cor-escuro);
+}
+
+.legendaMidia {
+  min-height: 1.5em;
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--cor-suave);
 }
 
 /* Título */

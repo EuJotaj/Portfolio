@@ -15,7 +15,7 @@ Landing page em React inspirada no [landonorris.com](https://landonorris.com), c
 
 Dados reais de **Janildo Júnior (JOTA)**:
 
-- Projetos: ZJTech PDV (freelance), Motion Studio, FinControl, SeaKalm, Sonorus, Mario Jump, ERP B2B PROFISSIONAL e Aventura das Letras (IMIP)
+- Projetos: ZJTech PDV, versões web e nativa (freelance), Motion Studio, FinControl, SeaKalm, Sonorus, Mario Jump, ERP B2B PROFISSIONAL e Aventura das Letras (IMIP)
 - Trajetória: Prefeitura da Cidade do Paulista, Ômega Comércio Exterior & Logística, Exército Brasileiro, UNINASSAU e formação AWS no Projeto Start / Rede Cidadã
 - Contato: jjcalluete@gmail.com
 - Links: [GitHub](https://github.com/EuJotaj) · [LinkedIn](https://www.linkedin.com/in/janildocfariasjunior/)

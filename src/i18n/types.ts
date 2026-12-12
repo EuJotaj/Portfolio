@@ -9,6 +9,10 @@ export type IdCategoria = 'profissionais' | 'freelance' | 'portfolio' | 'estudos
 export interface ProjetoDestaque {
   rows: [string, string][];
   summary: string[];
+  /** Legendas próprias dos três prints (senão usa as genéricas). */
+  captions?: string[];
+  /** Apresentação comum a todas as versões do projeto. */
+  overview?: { title: string; text: string };
 }
 
 export interface Translations {
@@ -83,6 +87,8 @@ export interface Translations {
     marqueeView: string;
     marqueeTalk: string;
     inProduction: string;
+    preRelease: string;
+    version: string;
     categories: Record<IdCategoria, string>;
     featured: Record<string, ProjetoDestaque>;
   };

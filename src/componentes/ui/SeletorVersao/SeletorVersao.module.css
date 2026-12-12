@@ -1,0 +1,46 @@
+.seletor {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-self: flex-start;
+  padding: 4px;
+  border: 1px solid var(--cor-tinta);
+  border-radius: 999px;
+}
+
+.opcao {
+  min-height: 36px;
+  padding: 0 18px;
+  border-radius: 999px;
+  color: var(--cor-tinta);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    transform 160ms var(--ease-out);
+}
+
+.opcao:active {
+  transform: scale(0.97);
+}
+
+.ativa {
+  background: var(--cor-tinta);
+  color: var(--cor-branco);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .opcao:not(.ativa):hover {
+    background: var(--cor-linha);
+  }
+}
+
+@media (max-width: 480px) {
+  .opcao {
+    padding: 0 12px;
+    letter-spacing: 0.06em;
+  }
+}

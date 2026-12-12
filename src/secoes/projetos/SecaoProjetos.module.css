@@ -88,6 +88,28 @@
   gap: 12px;
 }
 
+/* Apresentação comum às versões do projeto, acima do seletor */
+.visaoGeral {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.visaoGeralTitulo {
+  font-size: clamp(19px, 1.5vw, 26px);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.visaoGeralTexto {
+  max-width: 62ch;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--cor-suave);
+}
+
 /* Selo de projeto ainda em produção/validação, com ponto piscando. */
 .seloProducao {
   display: inline-flex;
@@ -219,6 +241,11 @@
   border-radius: 4px;
   background: var(--cor-placeholder);
   cursor: pointer;
+}
+
+/* Telas de aplicativo: proporção da janela, sem cortar a lateral. */
+.printLargo {
+  aspect-ratio: 1904 / 1030;
 }
 
 .print img {
