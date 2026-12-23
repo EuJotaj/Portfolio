@@ -219,6 +219,23 @@ export const pt: Translations = {
         'Projeto acadêmico inspirado no jogo offline do navegador, recriado com Mario para praticar lógica de colisão e animações.',
       shortDescription: 'Jogo estilo dinossauro do Chrome com o personagem Mario.',
     },
+    zjsolutions: {
+      title: 'ZJ Solutions landing page',
+      description:
+        'A ZJ vende placas de balcão com NFC e QR Code para negócios locais, como barbearias, mercadinhos e cafés. A placa leva o cliente direto para avaliar no Google, seguir no Instagram ou chamar no WhatsApp, sem procurar o nome do negócio. Na landing, uma placa em 3D acompanha a rolagem e mostra esse caminho, enquanto a página muda de cor a cada etapa. No fim, a pessoa escreve o nome do negócio, escolhe o destino e vê a mensagem pronta antes de abrir o WhatsApp. A página também apresenta a criação de sites e sistemas. Uma única cena 3D é posicionada pelo próprio layout, e sem JavaScript, sem WebGL ou com movimento reduzido a página continua completa, com imagens no lugar do 3D. O HTML é gerado no build, e no celular o 3D só carrega na primeira interação. Participei como coautor.',
+      shortDescription:
+        'Landing de placas NFC com uma placa 3D que acompanha a rolagem, da apresentação ao pedido pelo WhatsApp.',
+      avisoRotulo: 'Sobre a demonstração:',
+      aviso:
+        'A "Barbearia do Zé", a avaliação na tela do celular e o site de exemplo são ilustrativos. O Lighthouse foi medido na build local e, no celular, a nota não inclui o 3D.',
+      nota: 'Desenvolvido com apoio do Claude Code.',
+      videos: [
+        {
+          rotulo: 'Jornada 3D',
+          legenda: 'A placa em 3D acompanha a rolagem até o pedido pelo WhatsApp.',
+        },
+      ],
+    },
     'zjtechpdv-web': {
       title: 'ZJTech PDV',
       versao: 'Web',

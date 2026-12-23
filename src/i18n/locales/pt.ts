@@ -78,7 +78,7 @@ export const pt: Translations = {
   projectsSection: {
     title: 'Projetos',
     label: 'Projetos selecionados',
-    intro: ['Quatro projetos em destaque, cada um com', 'contexto, stack e prints. O resto fica logo abaixo.'],
+    intro: ['Cinco projetos em destaque, cada um com', 'contexto, stack e prints. O resto fica logo abaixo.'],
     number: 'Número',
     project: 'Projeto',
     aboutProject: 'Sobre o projeto',
@@ -104,6 +104,21 @@ export const pt: Translations = {
       estudos: 'Estudo',
     },
     featured: {
+      zjsolutions: {
+        rows: [
+          ['Tipo', 'Landing page institucional'],
+          ['Stack', 'React · TypeScript · Three.js · GSAP'],
+          ['Destaque', 'Placa 3D que acompanha a rolagem'],
+          ['Qualidade', 'v1.0.0 · Lighthouse 99 no celular'],
+          ['Situação', 'Publicado'],
+        ],
+        summary: [
+          'Landing da ZJ, de placas NFC para balcão.',
+          'A placa em 3D acompanha a rolagem',
+          'e termina no pedido pelo WhatsApp.',
+        ],
+        captions: ['Placa 3D na abertura da página', 'O toque muda a cor da página', 'Pedido com a mensagem pronta'],
+      },
       'zjtechpdv-web': {
         rows: [
           ['Tipo', 'PDV no navegador, servidor no PC da loja'],

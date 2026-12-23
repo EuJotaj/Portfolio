@@ -7,6 +7,8 @@ export interface ProjectTranslation {
   aviso?: string;
   /** Substitui o rótulo padrão ("Aviso de segurança:"). */
   avisoRotulo?: string;
+  /** Observação discreta no fim do painel. */
+  nota?: string;
   /** Nome curto da versão no seletor. */
   versao?: string;
   videos?: { rotulo: string; legenda: string }[];

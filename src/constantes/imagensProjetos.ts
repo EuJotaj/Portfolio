@@ -22,6 +22,15 @@ export const IMAGENS_PROJETOS = {
     '05-extrato-2.webp',
     '06-fatura.webp',
   ]),
+  zjsolutions: imagensDoProjeto('zjsolutions', [
+    '01-inicio.webp',
+    '02-avaliou.webp',
+    '03-pedido.webp',
+    '04-elogiou.webp',
+    '05-encosta.webp',
+    '06-seguidor.webp',
+    '07-sites.webp',
+  ]),
   zjtechpdvWeb: imagensDoProjeto('zjtechpdv-web', [
     '01-venda.webp',
     '02-relatorios.webp',

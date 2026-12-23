@@ -212,6 +212,20 @@ export const en: Translations = {
         'Academic project inspired by the browser offline game, rebuilt with Mario to practice collision logic and animations.',
       shortDescription: 'Chrome dino-style game featuring Mario.',
     },
+    zjsolutions: {
+      title: 'ZJ Solutions landing page',
+      description:
+        'ZJ sells countertop NFC and QR Code signs to local businesses such as barbershops, corner stores and cafés. The sign takes customers straight to a Google review, an Instagram follow or a WhatsApp chat, without searching for the business name. On the landing page, a 3D sign follows the scroll and shows that journey, while the page changes color at each step. At the end, visitors type their business name, pick a destination and see the message ready before opening WhatsApp. The page also presents website and system development. A single 3D scene is positioned by the layout itself, and without JavaScript, without WebGL or with reduced motion the page stays complete, with images in place of the 3D. The HTML is generated at build time, and on mobile the 3D only loads on the first interaction. I took part as co-author.',
+      shortDescription:
+        'Landing page for NFC signs with a 3D sign that follows the scroll, from the introduction to the WhatsApp order.',
+      avisoRotulo: 'About the demo:',
+      aviso:
+        '"Barbearia do Zé", the review on the phone screen and the sample website are illustrative. Lighthouse was measured on the local build and, on mobile, the score does not include the 3D.',
+      nota: 'Developed with the help of Claude Code.',
+      videos: [
+        { rotulo: '3D journey', legenda: 'The 3D sign follows the scroll all the way to the WhatsApp order.' },
+      ],
+    },
     'zjtechpdv-web': {
       title: 'ZJTech PDV',
       versao: 'Web',
