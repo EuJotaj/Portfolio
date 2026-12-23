@@ -336,6 +336,11 @@
   font-weight: 600;
 }
 
+.nota {
+  font-size: 13px;
+  color: var(--cor-suave);
+}
+
 .etiquetas {
   display: flex;
   flex-wrap: wrap;

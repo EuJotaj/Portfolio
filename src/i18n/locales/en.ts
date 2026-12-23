@@ -78,7 +78,7 @@ export const en: Translations = {
   projectsSection: {
     title: 'Projects',
     label: 'Selected projects',
-    intro: ['Four featured projects, each with', 'context, stack and screenshots. The rest is right below.'],
+    intro: ['Five featured projects, each with', 'context, stack and screenshots. The rest is right below.'],
     number: 'Number',
     project: 'Project',
     aboutProject: 'About the project',
@@ -104,6 +104,21 @@ export const en: Translations = {
       estudos: 'Study',
     },
     featured: {
+      zjsolutions: {
+        rows: [
+          ['Type', 'Business landing page'],
+          ['Stack', 'React · TypeScript · Three.js · GSAP'],
+          ['Highlight', '3D sign that follows the scroll'],
+          ['Quality', 'v1.0.0 · Lighthouse 99 on mobile'],
+          ['Status', 'Published'],
+        ],
+        summary: [
+          'ZJ’s landing page for countertop NFC signs.',
+          'The 3D sign follows the scroll',
+          'and ends in the WhatsApp order.',
+        ],
+        captions: ['3D sign in the page opening', 'A tap changes the page color', 'Order with the message ready'],
+      },
       'zjtechpdv-web': {
         rows: [
           ['Type', 'Browser POS, server on the store PC'],

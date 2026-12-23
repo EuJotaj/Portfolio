@@ -71,6 +71,24 @@ export const PROJECTS: ProjectBase[] = [
     photoStack: { rotation: 3, offsetX: 10, offsetY: 30, zIndex: 8 },
   },
   {
+    id: 'zjsolutions',
+    category: 'profissionais',
+    images: [...IMAGENS_PROJETOS.zjsolutions],
+    videos: [
+      {
+        src: '/assets/projetos/zjsolutions/jornada-3d.mp4',
+        capa: '/assets/projetos/zjsolutions/jornada-3d-capa.webp',
+      },
+    ],
+    year: '2026',
+    tags: ['React 18', 'TypeScript', 'Vite', 'Three.js', 'GSAP', 'ScrollTrigger', 'Lenis', 'CSS', 'SVG', 'Vercel'],
+    githubPrivate: true,
+    web: 'https://zj-landing.vercel.app',
+    maskShape: 'hexagon',
+    stackIndex: 9,
+    photoStack: { rotation: 0, offsetX: 0, offsetY: 0, zIndex: 9 },
+  },
+  {
     id: 'motionstudio',
     category: 'portfolio',
     images: [...IMAGENS_PROJETOS.motionstudio],
@@ -185,6 +203,7 @@ export function getLocalizedProject(base: ProjectBase, t: Translations): Gallery
     shortDescription: copy.shortDescription,
     aviso: copy.aviso,
     avisoRotulo: copy.avisoRotulo,
+    nota: copy.nota,
   };
 }
 

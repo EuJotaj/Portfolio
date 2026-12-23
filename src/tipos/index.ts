@@ -37,6 +37,8 @@ export interface GalleryItem {
   shortDescription: string;
   aviso?: string;
   avisoRotulo?: string;
+  /** Observação discreta no fim do painel. */
+  nota?: string;
   tags: string[];
   github?: string;
   web?: string;

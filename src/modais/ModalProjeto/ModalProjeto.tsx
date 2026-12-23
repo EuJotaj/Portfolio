@@ -37,11 +37,11 @@ function MidiaProjeto({ project, labels }: { project: GalleryItem; labels: Trans
   const [aba, setAba] = useState(0);
   const video = videos[aba];
   const temLegenda = videos.some(v => v.legenda);
-  // Com vários vídeos o seletor fica acima da mídia, para não cobrir a tela.
-  const variosVideos = videos.length > 1;
+  // Telas inteiras (project.videos): o seletor fica acima da mídia, para não cobri-las.
+  const seletorFora = Boolean(project.videos);
 
   const seletor = videos.length > 0 && (
-    <div className={cn(styles.seletorMidia, variosVideos && styles.seletorFora)} role="group" aria-label={project.title}>
+    <div className={cn(styles.seletorMidia, seletorFora && styles.seletorFora)} role="group" aria-label={project.title}>
       {[...videos.map(v => v.rotulo), labels.viewImages].map((rotulo, i) => (
         <button
           key={rotulo}
@@ -58,9 +58,9 @@ function MidiaProjeto({ project, labels }: { project: GalleryItem; labels: Trans
 
   return (
     <div>
-      {variosVideos && seletor}
+      {seletorFora && seletor}
       <div className={styles.midia}>
-        {!variosVideos && seletor}
+        {!seletorFora && seletor}
         {video ? (
           <video
             key={video.src}
@@ -179,11 +179,11 @@ export function ModalProjeto() {
   const destaque = project ? t.projectsSection.featured[project.id] : undefined;
   const colunas = t.projectsSection.columns;
   const linhasTabela: [string, string][] = project
-    ? (destaque?.rows ?? [
+    ? [...(destaque?.rows ?? [
         [colunas.category, t.projectsSection.categories[project.category] ?? project.category],
         [colunas.stack, project.tags.slice(0, 4).join(' · ')],
         [colunas.year, project.year],
-      ])
+      ])]
     : [];
   if (project && !linhasTabela.some(([chave]) => chave === t.modal.repository)) {
     linhasTabela.push([
@@ -355,6 +355,12 @@ export function ModalProjeto() {
                     </a>
                   )}
                 </motion.div>
+
+                {project.nota && (
+                  <motion.p className={styles.nota} variants={item}>
+                    {project.nota}
+                  </motion.p>
+                )}
               </motion.div>
             </div>
           </motion.div>
