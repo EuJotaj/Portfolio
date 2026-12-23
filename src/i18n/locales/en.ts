@@ -78,7 +78,7 @@ export const en: Translations = {
   projectsSection: {
     title: 'Projects',
     label: 'Selected projects',
-    intro: ['Five featured projects, each with', 'context, stack and screenshots. The rest is right below.'],
+    intro: ['Four featured projects, each with', 'context, stack and screenshots. The rest is right below.'],
     number: 'Number',
     project: 'Project',
     aboutProject: 'About the project',

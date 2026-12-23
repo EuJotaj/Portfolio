@@ -78,7 +78,7 @@ export const pt: Translations = {
   projectsSection: {
     title: 'Projetos',
     label: 'Projetos selecionados',
-    intro: ['Cinco projetos em destaque, cada um com', 'contexto, stack e prints. O resto fica logo abaixo.'],
+    intro: ['Quatro projetos em destaque, cada um com', 'contexto, stack e prints. O resto fica logo abaixo.'],
     number: 'Número',
     project: 'Projeto',
     aboutProject: 'Sobre o projeto',
